@@ -21,18 +21,19 @@ main.in-round{position:fixed;inset:0;width:100%;max-width:600px;height:100vh;hei
 .in-round #pause{order:2;margin-left:0;min-width:44px;padding:0 5px}
 #field.playing{height:auto;flex:1;min-height:0;border-radius:14px 14px 0 0}
 #field.playing #bottle{height:min(43%,54vw,218px);max-width:none;left:var(--bottle-x,50%);bottom:2%}
+@media (any-pointer:coarse),(max-width:600px){#field.playing #bottle{bottom:20vh;bottom:20dvh}}
 #targets:focus-visible{outline:2px solid #ffe696;outline-offset:-3px}
 #hud{flex-wrap:wrap}#volume{font-size:14px;color:#6c5425}canvas,#targets{position:absolute;inset:0;width:100%;height:100%}#targets{touch-action:pan-y}
 #field.playing #targets{touch-action:none}
 #sceneTitle{position:absolute;top:13%;left:0;right:0;text-align:center;margin:0;font:19px/1.4 Georgia,"Songti TC",serif;letter-spacing:.12em;pointer-events:none}
 #caption{position:absolute;inset:19% 0 auto;overflow:hidden;margin:0;pointer-events:none;text-align:center;color:#fff9e9;font-weight:750;font-size:clamp(19px,5.4vw,24px);line-height:1.25;text-shadow:0 1px 3px #142f32,1px 0 2px #142f32,-1px 0 2px #142f32}
 #caption span{display:block;width:100%;padding:0 14px;text-wrap:balance}
-#field.playing #caption{top:max(44px,var(--lane,36%));display:flex;justify-content:center}
+#field.playing #caption{top:clamp(36px,var(--lane,36%),var(--caption-limit,100%));display:flex;justify-content:center}
 #field.playing #caption span{flex:none;width:max-content;padding:0;white-space:nowrap;font-size:min(clamp(19px,5.4vw,25px),calc((var(--track,320px) - 14px) / var(--length,16)));animation:sky-words 3.8s linear both}
 #caption:is([data-kind=rain],[data-kind=streak],[data-kind=flow],[data-kind=master],[data-kind=record]){color:#ffe6a2}
 @keyframes sky-words{0%{transform:translateX(calc(var(--track)/2 + 50%));opacity:0}22%{transform:translateX(6%);opacity:1}75%{transform:translateX(-6%);opacity:1}100%{transform:translateX(calc(var(--track)/-2 - 50%));opacity:0}}
 #field.paused #caption{visibility:hidden}#field.paused #caption span{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){#field.playing #caption{top:35%}#field.playing #caption span{animation:none}}
+@media(prefers-reduced-motion:reduce){#field.playing #caption{top:min(35%,var(--caption-limit,100%))}#field.playing #caption span{animation:none}}
 #field:not(.playing) #sceneTitle{top:5%}
 #scoreGroup{display:grid;line-height:1.2}#combo{font-size:13px;font-weight:700;color:#78511e}
 #setup{margin-top:clamp(16px,2.2svh,22px)}
@@ -60,7 +61,7 @@ button{cursor:pointer;font:inherit}.primary,#pause{min-height:44px;border-radius
 <div id="hud" hidden><span><b id="seconds">45</b> 秒</span><span id="scoreGroup"><span><b id="score">0</b> 分</span><small id="combo">連接 0</small></span><span id="volume">入瓶 0 滴</span><button id="pause">暫停</button></div>
 <button type="button" id="sound" aria-label="音效" aria-pressed="true">音效 開</button></header>
 <div class="intro"><h1>金色植萃</h1><span id="place"></span></div>
-<div id="field"><canvas id="scenery" aria-hidden="true"></canvas><canvas id="atmosphere" aria-hidden="true"></canvas><div id="bottle" aria-hidden="true"></div><canvas id="gameCanvas" role="img" aria-label="透明八角瓶，接到金滴時液面會上升"></canvas><div id="targets" role="slider" tabindex="-1" aria-label="瓶子左右位置" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-disabled="true"></div><span id="phase" hidden></span><p id="caption" role="status" aria-atomic="true">按住瓶身左右拖，接住金滴。</p><p id="sceneTitle">仙人掌籽金萃油</p></div>
+<div id="field"><canvas id="scenery" aria-hidden="true"></canvas><canvas id="atmosphere" aria-hidden="true"></canvas><div id="bottle" aria-hidden="true"></div><canvas id="gameCanvas" role="img" aria-label="透明八角瓶，接到金滴時液面會上升"></canvas><div id="targets" role="slider" tabindex="-1" aria-label="瓶子左右位置" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-disabled="true"></div><span id="phase" hidden></span><p id="caption" role="status" aria-atomic="true">在瓶子下方左右滑，接住金滴。</p><p id="sceneTitle">仙人掌籽金萃油</p></div>
 <div id="result" hidden role="status"><h2>接油完成</h2><p id="summary"></p><div id="collection"><span id="badgeCount"></span><ul id="badges" aria-label="本機成就徽章"></ul></div></div>
 <section id="setup"><fieldset><legend>選擇玩法</legend>
 <label><input type="radio" name="mode" value="active" checked><span>活力<small>三滴開金雨</small></span></label>
@@ -160,9 +161,9 @@ function displayLine(text, kind) {
 function startLines() {
   pendingLine=null;lastTier=null;
   const openings={
-    boss:'左右拖瓶，'+bossGoal+' 滴過關！',
-    active:'左右拖瓶，連接三滴開金雨。',
-    calm:'按住瓶身，左右慢慢拖。'
+    boss:'左右滑，'+bossGoal+' 滴過關！',
+    active:'下方左右滑，三滴開金雨。',
+    calm:'在瓶子下方，左右慢慢滑。'
   };
   displayLine(openings[mode],'opening');
 }
@@ -213,6 +214,45 @@ function frameScenery(pen,w,h) {
   const top=(360-h/scale)/2;
   pen.scale(scale,scale);pen.translate(0,-top);
   return {top,bottom:360-top};
+}
+// A foreground cutting of prickly pear: flattened pads, areoles and small red fruit.
+// Paint it with the landscape once, so it never reads as a falling collectible.
+function paintPricklyPear(pen,bottom) {
+  const night=scene==='dunes', hillside=scene==='atlas';
+  pen.save();
+  pen.translate(hillside ? 400 : 0,bottom);
+  pen.scale(hillside ? -1 : 1,1);
+  const ink=night?'#79918d':'#9cae91';
+  const ground=night?'#1f3b43':hillside?'#403e43':'#254d4c';
+  pen.fillStyle=ground;
+  pen.beginPath();pen.moveTo(0,-17);pen.quadraticCurveTo(30,-20,58,-9);
+  pen.quadraticCurveTo(92,-9,118,0);pen.lineTo(0,2);pen.fill();
+  pen.translate(28,-11);
+  const pad=pen.createLinearGradient(-11,0,12,0);
+  pad.addColorStop(0,night?'#314e53':'#3e6760');
+  pad.addColorStop(.65,night?'#476568':'#5e8272');
+  pad.addColorStop(1,night?'#36565a':'#486c62');
+  for (const [x,y,rx,ry,tilt] of [[0,-14,12,24,-.15],[-14,-36,9,17,-.61],
+      [7,-46,11,19,.35],[-21,-56,7,12,-.26],[19,-67,8,13,.53],[3,-67,6,11,-.27]]) {
+    pen.save();pen.translate(x,y);pen.rotate(tilt);
+    pen.beginPath();pen.ellipse(0,0,rx,ry,0,0,Math.PI*2);
+    pen.fillStyle=pad;pen.fill();
+    pen.strokeStyle=ink;pen.globalAlpha=.58;pen.lineWidth=.8;pen.stroke();
+    for (const [u,v] of [[-.4,-.42],[.27,-.58],[0,0],[-.35,.43],[.4,.31]]) {
+      const ax=u*rx, ay=v*ry;
+      pen.beginPath();pen.moveTo(ax-1.4,ay-1.6);pen.lineTo(ax,ay);pen.lineTo(ax+1,ay-.9);pen.stroke();
+    }
+    pen.restore();
+  }
+  for (const [x,y,tilt] of [[-23,-69,-.3],[24,-80,.42]]) {
+    pen.save();pen.translate(x,y);pen.rotate(tilt);
+    pen.fillStyle=night?'#875c6c':'#ae6b6d';
+    pen.beginPath();pen.ellipse(0,0,3.8,6,0,0,Math.PI*2);pen.fill();
+    pen.strokeStyle=night?'#b48e91':'#dba193';pen.lineWidth=.9;
+    pen.beginPath();pen.moveTo(-2,-5);pen.quadraticCurveTo(0,-3.5,2,-5);pen.stroke();
+    pen.restore();
+  }
+  pen.restore();
 }
 function drawScenery() {
   const canvas=document.getElementById('scenery');
@@ -267,6 +307,7 @@ function drawScenery() {
   const shade=pen.createLinearGradient(0,top,0,bottom);
   shade.addColorStop(0,'#09252728');shade.addColorStop(.53,'#0c2d2b34');shade.addColorStop(1,'#092f30b8');
   pen.fillStyle=shade;pen.fillRect(0,top,400,bottom-top);
+  paintPricklyPear(pen,bottom);
   document.getElementById('place').textContent=scenes[scene].label;
   const motionScale=Math.min(dpr,1.5);
   atmosphere.width=Math.round(w*motionScale);atmosphere.height=Math.round(h*motionScale);
@@ -390,7 +431,7 @@ const clamp = (n, low, high) => Math.max(low, Math.min(high, n));
 let width, height, frame, state = 'home', mode = 'calm';
 let elapsed = 0, previous, nextSpawn, items = [], effects = [], pointer;
 let score, caught, streak, bestStreak;
-let position=.5, grabOffset=0;
+let position=.5, grabOffset=0, thumbX=null;
 let bottleX = .5, mouthY, rimRadius, neckHeight, sideMargin;
 let charge=0, rushEnd=0, rushes=0, waveStep=0, waveCenter=.5;
 const rushDuration=4;
@@ -491,6 +532,7 @@ function measureBottle() {
   const playing = state==='running' || state==='paused';
   rimRadius = 52*bottleScale*(playing ? 1.2 : 1);
   mouthY = rect.top-field.top+(rect.height-493*bottleScale)/2+shoulderSeat*bottleScale-neckHeight;
+  if (playing) el('field').style.setProperty('--caption-limit',(mouthY-56)+'px');
   sideMargin = rect.width / (2 * width);
 }
 function setPosition(value) {
@@ -703,12 +745,15 @@ function draw() {
     paintGlass(cx,inBottle);paintNeck(cx);
     if (sealed>0) {
       ctx.save();ctx.font='14px system-ui';ctx.fillStyle='#fff4c4';
-      ctx.fillText('已裝滿 '+sealed+' 瓶',12,height-11);ctx.restore();
+      const baseY=mouthY+neckHeight+(477-shoulderSeat)*bottleScale;
+      ctx.textAlign=bottleX>.5 ? 'left' : 'right';
+      ctx.fillText('已裝滿 '+sealed+' 瓶',bottleX>.5 ? 12 : width-12,baseY);ctx.restore();
     }
   }
   if (resting) return;
   for (const item of items) {
     const x=item.x*width, y=item.y*mouthY;
+    if (item.passed) ctx.globalAlpha=clamp(1-(y-mouthY)/(neckHeight+45),0,1);
     if (rushing() && !reduceMotion) {
       const tail=ctx.createLinearGradient(x,y-42,x,y);
       tail.addColorStop(0,'#ffda6400');tail.addColorStop(1,'#ffda6475');
@@ -716,6 +761,7 @@ function draw() {
       ctx.beginPath();ctx.moveTo(x,y-44);ctx.lineTo(x+5,y);ctx.lineTo(x-5,y);ctx.fill();
     }
     paintItem(x,y,item.stone?12:11,item.stone);
+    if (item.passed) ctx.globalAlpha=1;
   }
   for (const hit of effects) {
     const age=elapsed-hit.time;
@@ -779,19 +825,27 @@ function steer(clientX,offset=0) {
 }
 layer.onpointerdown=e=>{
   if (state!=='running'||pointer!=null||e.button!==0) return;
+  pointer=e.pointerId;layer.setPointerCapture(pointer);
+  const glass=bottle.getBoundingClientRect();
+  thumbX=e.pointerType!=='mouse' && e.clientY>=glass.bottom ? e.clientX : null;
+  if (thumbX!==null) return;
   const rect=layer.getBoundingClientRect();
   const dx=e.clientX-rect.left-bottleX*width;
-  const onBottle=Math.abs(dx)<=152*bottleScale && e.clientY-rect.top>=mouthY-5;
+  const onBottle=Math.abs(dx)<=152*bottleScale && e.clientY-rect.top>=mouthY-5 && e.clientY<=glass.bottom;
   grabOffset=onBottle ? dx : 0;
-  pointer=e.pointerId;layer.setPointerCapture(pointer);steer(e.clientX,grabOffset);
+  steer(e.clientX,grabOffset);
 };
 layer.onpointermove=e=>{
   if (state!=='running') return;
-  if (e.pointerId===pointer) steer(e.clientX,grabOffset);
+  if (e.pointerId===pointer && thumbX!==null) {
+    // Let either thumb re-grip anywhere and reverse immediately at an edge.
+    setPosition(position+1.5*(e.clientX-thumbX)/(width*(1-2*sideMargin)));
+    thumbX=e.clientX;draw();
+  } else if (e.pointerId===pointer) steer(e.clientX,grabOffset);
   else if (pointer==null && e.pointerType==='mouse') steer(e.clientX);
 };
 layer.onpointerup=layer.onpointercancel=layer.onlostpointercapture=e=>{
-  if (e.pointerId===pointer) pointer=null;
+  if (e.pointerId===pointer) {pointer=null;thumbX=null;}
 };
 layer.onkeydown=e=>{
   if (state!=='running') return;
@@ -919,7 +973,7 @@ function advance(delta) {
       if (Math.abs(item.x-bottleX)*width<=rimRadius) {receive(item);continue;}
       if (!item.stone) breakStreak();
     }
-    if (item.y*mouthY<height+18) remaining.push(item);
+    if (item.y*mouthY<mouthY+neckHeight+45) remaining.push(item);
   }
   items=remaining;
 }
