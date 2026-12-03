@@ -25,7 +25,7 @@ h1{font:500 clamp(31px,8vw,42px)/1.13 Georgia,"Songti TC","Noto Serif CJK TC",se
 #caption span{display:block;width:100%;padding:0 14px;text-wrap:balance}
 #field.playing #caption{top:40px}
 #field.playing #caption span{animation:sky-words 3.8s linear both}
-#caption[data-kind=rain],#caption[data-kind=streak]{color:#ffe6a2}
+#caption:is([data-kind=rain],[data-kind=streak],[data-kind=flow],[data-kind=master],[data-kind=record]){color:#ffe6a2}
 @keyframes sky-words{0%{transform:translateX(100%);opacity:0}16%{transform:translateX(1%);opacity:1}78%{transform:translateX(-1%);opacity:1}100%{transform:translateX(-100%);opacity:0}}
 #field.paused #caption{visibility:hidden}#field.paused #caption span{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){#field.playing #caption span{animation:none}}
@@ -79,19 +79,47 @@ function makeDeck(entries) {
 const encouragements={
   first:[
     '第一滴，送給今天的自己。','瓶底亮了，你看！','開張啦，今天收的是陽光。','這一滴剛好落在你手裡。','仙女的早班，你來打卡了。',
-    '漂亮，瓶口對得剛剛好。','手一滑，撿到一小滴太陽。','給自己一點時間，慢慢來。','噓，聽見第一聲叮了嗎？','你一出手，小瓶子就醒了。'
+    '漂亮，瓶口對得剛剛好。','手一滑，撿到一小滴太陽。','給自己一點時間，慢慢來。','第一滴，替瓶底點一盞燈。','你一出手，小瓶子就醒了。'
   ],
   streak:[
     '拇指今天很有節奏。','接得真順，像跟金滴跳舞。','瓶子跟你，好默契。','仙女也想借你的手感。','這幾滴，排著隊進瓶了。',
-    '聽，那串叮叮聲是你彈的。','左一下、右一下，穩穩的。','這手感，值得多接一滴。','剛才那幾下，很有架勢。','金滴往哪走，你都跟得上。'
+    '這串金珠，誰替你穿的線？','左一下、右一下，穩穩的。','這手感，值得多接一滴。','剛才那幾下，很有架勢。','金滴往哪走，你都跟得上。'
   ],
   rain:[
     '誰把天上的金粉打翻了？','差一點就變仙女？這場雨是你的！','金色小瀑布，開閘！','這場好天氣，是你接出來的。','伸好瓶子，天空請客。',
     '耳朵聽鼓點，拇指接金雨。','金滴在跳舞，跟上它！','雲朵說：這一輪我請。','仙女值班中，請往瓶裡下雨。','這幾秒，整片天空都歸你。'
   ],
+  guide:[
+    '瓶口停好，等金滴來敲門。','先挑一滴陪它落下。','試試只移半個瓶身。','這滴趕車，搭下一班也行。','讓金滴走最後一步。',
+    '一串裡，挑你最順眼的那滴。','手指歇在落點，小瓶來值班。','往金滴正下方靠一點。','讓它落，你只管左右。','天空還有存貨，慢慢挑。'
+  ],
   recover:[
-    '那滴去旅行了，接下一滴。','讓砂石路過，好手感會回來。','呼一口氣，瓶子還在。','仙女偶爾也會手滑。','先看落點，再輕輕移過去。',
-    '掉了一滴，還有一片天。','小瓶子說：我準備好了。','換個位置，好運從旁邊來。','肩膀放鬆，下一滴慢慢接。','剛剛差一點，下一滴還有戲。'
+    '接回來了，剛好趕上這班。','手感回來，還帶了伴手禮。','這滴認得回瓶的路。','又見金滴滾進瓶裡了。','拇指回座，演出繼續。',
+    '小瓶接到你的回信了。','剛才的空拍，這滴補上。','這一滴，接得很踏實。','好，瓶口又對上拍子。','回神的速度，比風還快。'
+  ],
+  flow:[
+    '十滴一串，誰借你穿珠的手？','這條金鍊，原來是你串的。','拇指在指揮，金滴在排練。','拍子對了，連瓶底都在哼。','給這雙手留個謝幕位。',
+    '這段手感，有自己的配樂。','每一滴都踩在拍子上。','你一移動，天空就懂了。','金滴排成行，等你的簽名。','這一串，值得慢動作重播。'
+  ],
+  master:[
+    '二十連接，天空要補貨了。','瓶子這麼小，場面這麼大。','這段獨奏，拇指寫的。','金滴在排隊等你點名。','借問，你跟重力很熟嗎？',
+    '你的瓶口，是金滴的常用地址。','這一場的掌聲，歸你的拇指。','這手感，瓶匠看了也點頭。','金滴一顆顆，全都買了對號座。','把這段收進珠寶盒吧。'
+  ],
+  finishQuiet:[
+    '今天先認路，小瓶陪你散步。','瓶子歇一下，風景先收下。','這回看了場金色陣雨。','天氣很好，適合空手散步。','小瓶陪你看完了一片天。',
+    '先把風景放進口袋。','下一回，把瓶口停在一滴下方。','小瓶留個空位，等下一滴。','這一場，留給放空的拇指。','想慢慢練時，靜享有空位。'
+  ],
+  finishPractice:[
+    '今天收的小份陽光，剛剛好。','瓶裡有了你的手寫簽名。','這幾滴，是自己接來的。','一小瓶好天氣，打包。','這份小收成，請輕放。',
+    '這趟出門，帶了金光回來。','練手的這一瓶，留作紀念。','自己的步調，也有自己的光。','油面亮了一點，這就很好。','有收成了，手指放個小假。'
+  ],
+  finishStrong:[
+    '瓶子合上，掌聲還在。','把那段長連接裝進紀念盒。','謝幕了，拇指記得鞠躬。','好長一串，差個緞帶就能送禮。','今晚的安可曲，留在瓶裡。',
+    '瓶底收著你剛才的節拍。','這場金雨，有你的落款。','這瓶手感，值得貼上年份。','剛才那一串，餘音還在。','收工，讓這雙好手喝口茶。'
+  ],
+  record:[
+    '新高分，今天的你簽收了。','舊紀錄，麻煩讓個座。','新紀錄入瓶，蓋子旋緊。','這一瓶，換上個人最佳的標籤。','上回的高分，這回跨過了。',
+    '替這次的新高分留個座。','這回的你，把上回的你逗笑了。','個人最佳，值得一聲清脆的叮。','替新紀錄挑條金色緞帶吧。','新高分剛到，還帶著陽光。'
   ],
   finish:[
     '辛苦啦，把這一刻留給自己。','今日份的仙氣，收工！','瓶蓋輕輕轉上，今天真好。','這一趟小旅行，到站了。','給剛才專心的你，拍拍手。',
@@ -103,8 +131,7 @@ const nextTip=makeDeck([
   '連接越多，每滴分數越高。','往金滴下方滑，讓它來找你。',
   '瓶口對準，等一聲叮！','左右慢慢移，你來掌舵。'
 ]);
-const linePriority={recover:1,streak:2,first:3,rain:4};
-let lastLine=0, pendingLine=null;
+let lastLine=0, pendingLine=null, lastTier=null;
 function displayLine(text, kind) {
   const caption=el('caption');
   const words=document.createElement('span');
@@ -114,7 +141,7 @@ function displayLine(text, kind) {
   lastLine=elapsed;
 }
 function startLines() {
-  pendingLine=null;
+  pendingLine=null;lastTier=null;
   const openings={
     boss:'左右接油，'+bossGoal+' 滴過關！',
     active:'連接三滴，換你呼喚金雨！',
@@ -122,22 +149,38 @@ function startLines() {
   };
   displayLine(openings[mode],'opening');
 }
-function showLine(kind) {
-  if (kind==='finish') {
-    pendingLine=null;
-    displayLine(drawLine.finish(),kind);
-  } else if (!pendingLine || linePriority[kind]>=linePriority[pendingLine]) {
-    pendingLine=kind;
-  }
+// Choose at display time. A missed drop cancels praise waiting in the queue.
+function breakStreak() {
+  streak=charge=0;
+  missedInRow++;
+  pendingLine=null;
+  lastTier=null;
+}
+function playingLine() {
+  if (missedInRow>=2) return 'guide';
+  if (pendingLine==='first' || pendingLine==='recover') return pendingLine;
+  let tier=null;
+  if (streak>=20) tier='master';
+  else if (streak>=10) tier='flow';
+  else if (streak>=3) tier='streak';
+  if ((tier==='flow' || tier==='master') && tier!==lastTier) return tier;
+  if (pendingLine==='rain' && rushing()) return 'rain';
+  return tier || 'tip';
 }
 function updateLine() {
   const age=elapsed-lastLine;
-  if (pendingLine && age>=3.8) {
-    displayLine(drawLine[pendingLine](),pendingLine);
-    pendingLine=null;
-  } else if (age>=4.1) {
-    displayLine(nextTip(),'tip');
-  }
+  if (age<(pendingLine ? 3.8 : 4.1)) return;
+  const kind=playingLine();
+  if (kind==='streak' || kind==='flow' || kind==='master') lastTier=kind;
+  displayLine(kind==='tip' ? nextTip() : drawLine[kind](),kind);
+  pendingLine=null;
+}
+function finishLine(previousBest) {
+  if (!caught) return 'finishQuiet';
+  if (previousBest!==null && score>previousBest) return 'record';
+  if (bestStreak>=10) return 'finishStrong';
+  if (bestStreak<=2 || caught<=4) return 'finishPractice';
+  return 'finish';
 }
 </script><script>'use strict';
 const scenes={
@@ -157,6 +200,11 @@ function drawScenery() {
   const sky=pen.createLinearGradient(0,0,0,360);
   scenes[scene].sky.forEach((color,i)=>sky.addColorStop(i/2,color));
   pen.fillStyle=sky;pen.fillRect(0,0,400,360);
+  const lightY=scene==='dunes' ? 76 : 96;
+  const light=pen.createRadialGradient(311,lightY,12,311,lightY,101);
+  light.addColorStop(0,scene==='dunes'?'#e9f1fc27':'#ffdcad40');
+  light.addColorStop(1,'#fff3cd00');
+  pen.fillStyle=light;pen.fillRect(0,0,400,220);
   function polygon(points,color){
     pen.beginPath();points.forEach(([x,y],i)=>i?pen.lineTo(x,y):pen.moveTo(x,y));
     pen.closePath();pen.fillStyle=color;pen.fill();
@@ -169,10 +217,6 @@ function drawScenery() {
     pen.fillStyle='#477677';pen.fillRect(0,190,400,170);
     polygon([[0,155],[40,155],[40,135],[61,135],[61,148],[70,148],[70,127],[79,122],[87,128],[87,158],[106,158],[106,166],[127,166],[127,190],[0,198]],'#416262');
     for(let x=0;x<40;x+=9)pen.fillRect(x,149,5,7);
-    for(const [x,y] of [[287,190],[338,210]]){
-      polygon([[x,y],[x,y-28],[x-15,y]],'#aec0b4');
-      polygon([[x-19,y+2],[x+9,y+2],[x+4,y+6],[x-12,y+6]],'#374f55');
-    }
     pen.strokeStyle='#93b1a7';pen.lineWidth=1;
     for(let i=0;i<20;i++){
       const x=(i*79)%412-14,y=198+(i*13)%106;
@@ -200,13 +244,65 @@ function drawScenery() {
   pen.fillStyle=shade;pen.fillRect(0,0,400,360);
   document.getElementById('place').textContent=scenes[scene].label;
 }
+
+// Only these small details move. The landscape stays on its cached canvas.
+function paintAtmosphere(pen,w,h,time) {
+  pen.save();
+  pen.scale(w/400,h/360);
+  pen.lineCap='round';
+  if (scene==='coast') {
+    for (const [x,y,size,phase] of [[286,189,.86,0],[345,208,.66,1.6]]) {
+      pen.save();
+      pen.translate(x+7*Math.sin(time*.23+phase),y+1.3*Math.sin(time*.77+phase));
+      pen.scale(size,size);
+      pen.rotate(.026*Math.sin(time*.7+phase));
+      pen.fillStyle='#a9beb7';pen.beginPath();
+      pen.moveTo(0,-26);pen.quadraticCurveTo(-4,-12,-16,0);pen.lineTo(0,0);pen.fill();
+      pen.fillStyle='#344e52';pen.beginPath();pen.moveTo(-20,2);pen.lineTo(9,2);
+      pen.quadraticCurveTo(4,9,-12,7);pen.fill();
+      pen.restore();
+    }
+    pen.strokeStyle='#cfdfc65e';
+    for (let i=0;i<7;i++) {
+      const wave=Math.sin(time*.62+i);
+      const x=265+(i*37)%79+wave*3, y=199+i*4.2;
+      pen.beginPath();pen.moveTo(x,y);pen.lineTo(x+8+4*wave,y);pen.stroke();
+    }
+  } else if (scene==='atlas') {
+    // Thin evening mist follows the foothills. Amber windows stay close to the town.
+    for (let i=0;i<3;i++) {
+      const x=8+i*115+10*Math.sin(time*.18+i),y=167+i%2*9;
+      pen.beginPath();pen.moveTo(x,y);
+      pen.bezierCurveTo(x+26,y-7,x+48,y+3,x+73,y-4);
+      pen.lineWidth=1.6;pen.strokeStyle='#f2d6ba3d';pen.stroke();
+    }
+    for (const [x,y] of [[16,202],[46,205],[342,200],[379,197],[367,219]]) {
+      pen.globalAlpha=.40+.20*Math.sin(time*.38+x);
+      pen.fillStyle='#e6be89';pen.fillRect(x,y,2,3);
+    }
+  } else {
+    for (let i=0;i<4;i++) {
+      const x=19+i*97+7*Math.sin(time*.25+i),y=205+(i*13)%32;
+      pen.beginPath();pen.moveTo(x,y);
+      pen.quadraticCurveTo(x+14,y-3,x+29,y-2);
+      pen.strokeStyle='#c0c3bc48';pen.lineWidth=.9;pen.stroke();
+    }
+    for (let i=0;i<6;i++) {
+      const x=(37+i*113)%397,y=18+(i*29)%134;
+      pen.globalAlpha=.18+.15*Math.sin(time*.48+i*1.7);
+      pen.fillStyle='#dbe6e1';pen.beginPath();pen.arc(x,y,1.9,0,2*Math.PI);pen.fill();
+    }
+  }
+  pen.restore();
+}
 </script><script>'use strict';
 const el = id => document.getElementById(id);
 const canvas = el('gameCanvas');
 const ctx = canvas.getContext('2d');
 const layer = el('targets');
 const bottle = el('bottle');
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+let reduceMotion = motionPreference.matches;
 const duration = 45;
 const stageSeconds = duration/3;
 const bossGoal = 45;
@@ -221,7 +317,7 @@ function pace() {
 }
 // A short stream follows one lane before the next one moves a little left or right.
 let streamLeft=0, streamX=.5, streamStep=0, lastStone=0;
-let playedScene=false, needsRecovery=false;
+let playedScene=false, missedInRow=0;
 // Visual game capacity, independent of game points and real-world drop volume.
 const dropsPerBottle = 60;
 const floorY = 434;
@@ -287,6 +383,10 @@ function phrase(notes, {spacing=.075, length=.16, volume=.055, type='sine'}={}) 
 }
 function chime(stone, milestone) {
   if (stone) {phrase([147],{type:'triangle'});return;}
+  if (streak>0 && streak%20===0) {
+    phrase([659,831,988,1319],{spacing:.058,length:.2,volume:mode==='calm'?.027:.044});
+    return;
+  }
   if (milestone) {phrase([587,740,880],{length:.22});return;}
   if (mode!=='calm' && charge===2) {phrase([494,659],{spacing:.11});return;}
   const scale=[392,494,587,740,880];
@@ -481,6 +581,7 @@ function paintNeck(cx) {
 }
 function draw() {
   ctx.clearRect(0,0,width,height);
+  paintAtmosphere(ctx,width,height,reduceMotion ? 0 : elapsed);
   const resting=state==='home'||state==='done';
   const cx=(resting ? .5 : bottleX)*width;
   const inBottle=currentBottle(fillShown);
@@ -530,6 +631,17 @@ function draw() {
           const x=hit.x*width+Math.cos(a)*v*age, y=mouthY-Math.sin(a)*v*age+115*age*age;
           ctx.beginPath();ctx.arc(x,y,Math.max(.2,2.6-3.7*age),0,2*Math.PI);ctx.fill();
         }
+        if (hit.signature) {
+          // A single highlight travels around the rim like light along cut glass.
+          const angle=age/.65*Math.PI*2;
+          ctx.save();ctx.translate(cx,mouthY);
+          ctx.globalAlpha=Math.sin(Math.PI*age/.65);
+          ctx.beginPath();ctx.ellipse(0,0,rimRadius*1.12,rimRadius*.23,0,angle-.85,angle+.25);
+          ctx.strokeStyle='#fff7cf';ctx.lineWidth=2;ctx.stroke();
+          const x=rimRadius*1.12*Math.cos(angle), y=rimRadius*.23*Math.sin(angle);
+          ctx.beginPath();ctx.moveTo(x,y-5);ctx.lineTo(x+2,y);ctx.lineTo(x,y+5);ctx.lineTo(x-2,y);ctx.closePath();
+          ctx.fillStyle='#fff8dc';ctx.fill();ctx.restore();
+        }
       }
       ctx.save();ctx.globalAlpha=1-age/.65;
       ctx.beginPath();ctx.ellipse(cx,mouthY,rimRadius*(1+age),4+age*8,0,0,2*Math.PI);
@@ -553,6 +665,10 @@ function resize() {
 }
 new ResizeObserver(resize).observe(layer);
 logo.addEventListener('load',resize);
+motionPreference.addEventListener('change',event=>{
+  reduceMotion=event.matches;
+  if (width && height) draw();
+});
 
 function steer(clientX) {
   const x=(clientX-layer.getBoundingClientRect().left)/width;
@@ -625,7 +741,7 @@ function startRush() {
 function receive(item) {
   let label,trigger=false;
   if (item.stone) {
-    streak=charge=0;needsRecovery=true;
+    breakStreak();
     label='砂石';
   } else {
     caught++;streak++;bestStreak=Math.max(streak,bestStreak);
@@ -635,11 +751,10 @@ function receive(item) {
       charge++;
       if (charge===3) {startRush();trigger=true;}
     }
-    if (trigger) showLine('rain');
-    else if (caught===1) showLine('first');
-    else if (needsRecovery) showLine('recover');
-    else if (streak>0&&streak%5===0) showLine('streak');
-    needsRecovery=false;
+    if (caught===1) pendingLine='first';
+    else if (missedInRow) pendingLine='recover';
+    else if (trigger && !pendingLine) pendingLine='rain';
+    missedInRow=0;
     label='+'+gain;
     if (caught%dropsPerBottle===0) label='集滿一瓶！ '+label;
     else if (trigger) label='黃金雨！ '+label;
@@ -649,7 +764,7 @@ function receive(item) {
   el('score').textContent=score;
   el('volume').textContent='入瓶 '+caught+' 滴';
   chime(item.stone,trigger||(!item.stone&&(streak%10===0||caught%dropsPerBottle===0)));
-  effects.push({x:item.x,trigger,time:elapsed,full:!item.stone&&caught%dropsPerBottle===0,stone:item.stone,offset:(item.x-bottleX)*width,label});
+  effects.push({x:item.x,trigger,time:elapsed,signature:!item.stone&&streak%10===0,full:!item.stone&&caught%dropsPerBottle===0,stone:item.stone,offset:(item.x-bottleX)*width,label});
 }
 function advance(delta) {
   const remaining=[];
@@ -660,7 +775,7 @@ function advance(delta) {
     if (!item.passed && before<=mouthY && item.y*height>=mouthY) {
       item.passed=true;
       if (Math.abs(item.x-bottleX)*width<=rimRadius) {receive(item);continue;}
-      if (!item.stone) {streak=charge=0;needsRecovery=true;}
+      if (!item.stone) breakStreak();
     }
     if (item.y<1.08) remaining.push(item);
   }
@@ -671,9 +786,11 @@ function finish() {
   silence();
   if (mode!=='calm') phrase([523,659,784,1046],{spacing:.09,length:.25,volume:.045});
   const key='pm.golden-harvest.best.45s-combo.'+mode;
-  let best=score;
+  let best=score, previousBest=null;
   try {
-    best=Math.max(score,Number(localStorage.getItem(key))||0);
+    const stored=localStorage.getItem(key);
+    if (stored!==null && Number.isFinite(Number(stored)) && Number(stored)>=0) previousBest=Number(stored);
+    best=Math.max(score,previousBest??0);
     localStorage.setItem(key,String(best));
   } catch { /* Restricted webviews can still finish. */ }
   items=[];effects=[];fillShown=caught;
@@ -689,7 +806,8 @@ function finish() {
   el('result').querySelector('h2').textContent=mode==='boss'
     ? (caught>=bossGoal?'魔王過關！':'魔王挑戰完成 · 還差 '+(bossGoal-caught)+' 滴') : '接油完成';
   el('result').hidden=el('setup').hidden=false;
-  showLine('finish');
+  const kind=finishLine(previousBest);
+  displayLine(drawLine[kind](),kind);
   el('start').textContent='再接一次 · '+duration+' 秒';resize();el('start').focus({preventScroll:true});
 }
 function tick(now) {
@@ -746,7 +864,7 @@ el('start').onclick=()=>{
   el('position').disabled=false;el('position').value=50;
   el('field').classList.add('playing');
   if (playedScene) scene=nextScene();
-  playedScene=true;needsRecovery=false;
+  playedScene=true;missedInRow=0;
   streamLeft=0;streamX=.5;streamStep=0;lastStone=0;
   startLines();
   silence();fillShown=fullUntil=0;charge=rushEnd=rushes=0;unlockAudio();phaseDisplay();
