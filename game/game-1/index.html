@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light"><title>摩洛藝境｜每日寵愛時光 · Prototype</title>
 <style>
-:root{--ink:#164b43;--sub:#645e50;--paper:#f5f0e6;--gold:#b6975a;--dark:#113e36;--line:#ded3bc;--white:#fffcf5}*{box-sizing:border-box}body{margin:0;background:#e9e1d3;color:var(--ink);font-family:system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.5}button,input{font:inherit}button{cursor:pointer}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #b6975a;outline-offset:3px}button:disabled{cursor:default;opacity:.7}.shell{max-width:480px;margin:auto;min-height:100dvh;background:var(--paper);padding:22px 20px max(20px,env(safe-area-inset-bottom));box-shadow:0 0 56px #51452b14}.eyebrow{font-size:10px;font-weight:600;letter-spacing:.21em}.brand{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:15px;border-bottom:1px solid var(--line)}.brand-logo{width:84px;height:auto;display:block}.brand{background:var(--dark);padding:10px 14px;border-radius:6px}.brand .tag{color:#f5efd9}.tag{font-size:10px;border:1px solid #d6c6a5;color:#6d5730;padding:3px 7px;border-radius:20px;white-space:nowrap}h1,h2,p{margin:0}h1{font-family:Georgia,"Noto Serif TC",serif;font-size:32px;letter-spacing:.1em;font-weight:500;line-height:1.2;margin:7px 0 5px}h2{font-size:18px;font-weight:600}p{font-size:13px;color:var(--sub)}.intro{text-align:center;padding:19px 0 13px}.intro .eyebrow{color:#90713b}.lead{font-size:13px}.hero{border:1px solid #c7b483;border-radius:6px;background:#d7c49a;padding:6px;max-width:260px;aspect-ratio:1;margin:14px auto 16px;box-shadow:0 6px 18px #6451281a}.hero img{display:block;width:100%;height:100%;border-radius:2px;object-fit:cover}.mode-line{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.mode{background:transparent;color:var(--ink);border:1px solid var(--line);padding:10px 7px;border-radius:6px;font-size:13px}.mode[aria-pressed=true]{background:#e3e9df;border-color:#548171;font-weight:650}.primary,.secondary{width:100%;border-radius:6px;padding:12px 15px;font-weight:650;font-size:14px}.primary{background:var(--dark);color:#fff9e7;border:1px solid var(--dark)}.secondary{background:transparent;color:var(--ink);border:1px solid #bda77a}.subtle{background:none;border:none;color:var(--sub);text-decoration:underline;text-underline-offset:3px;font-size:12px;padding:10px}.stack{display:grid;gap:8px}.note{font-size:11px;color:var(--sub);text-align:center;line-height:1.55}.fine{padding:12px 0;border-top:1px solid var(--line);margin-top:18px}.game-top{display:flex;align-items:center;justify-content:space-between;margin:18px 0 12px}.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;flex:1}.metric{border-left:1px solid var(--line);padding-left:10px}.metric:first-child{border:0;padding-left:0}.metric small{display:block;color:#797061;font-size:11px}.metric strong{font-variant-numeric:tabular-nums;font-size:24px;line-height:1.2;font-weight:600}.target{display:flex;gap:12px;align-items:center;margin:9px 0 14px;padding:10px;background:#ede5d6;border:1px solid #e2d6bd;border-radius:6px}.target img{width:75px;height:75px;object-fit:cover;border-radius:3px;border:1px solid #bba67c}.target p{font-size:12px}.board{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:5px;border-radius:6px;background:#ad9362;border:1px solid #a98b50;touch-action:none;user-select:none;max-width:380px;margin:0 auto;aspect-ratio:1;box-shadow:0 8px 20px #4e43231c}.tile{background-image:var(--art);border:1px solid #c8b782;border-radius:3px;position:relative;width:100%;height:100%;aspect-ratio:1;background-size:300% 300%;background-repeat:no-repeat;padding:0;touch-action:none;transition:box-shadow .12s,transform .12s}.tile.selected{box-shadow:inset 0 0 0 4px #fff2ba;transform:scale(.96);z-index:1}.tile.dragging{opacity:.65;transform:scale(.95)}.tile:focus-visible{outline:3px solid #f8e5a4;outline-offset:-4px}.tile:active{filter:brightness(1.06)}.board.complete{gap:0;padding:5px}.board.complete .tile{background-image:var(--art);border:0;border-radius:0;cursor:default;opacity:1}.status{min-height:24px;text-align:center;font-size:12px;color:var(--sub);padding:10px 0}.result{border:1px solid #c7b483;background:#fff9eb;border-radius:6px;padding:14px;margin-top:13px;text-align:center}.result .amount{font-size:32px;color:var(--ink);font-weight:600;margin:4px 0}.result .note{margin:5px 0 12px}.tools{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:4px}.tools button{flex:1}.upload{border-top:1px solid var(--line);margin-top:18px;padding-top:10px;font-size:12px}.upload summary{cursor:pointer;color:#5e665a}.upload input{display:block;max-width:100%;margin:10px 0;color:var(--sub);font-size:12px}.upload p{font-size:11px}.hide,[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media(max-width:350px){.shell{padding:16px 12px}.hero{max-width:200px}h1{font-size:27px}.metric strong{font-size:20px}.target img{width:58px;height:58px}}
+:root{--ink:#164b43;--sub:#645e50;--paper:#f5f0e6;--gold:#b6975a;--dark:#113e36;--line:#ded3bc;--white:#fffcf5}*{box-sizing:border-box}body{margin:0;background:#e9e1d3;color:var(--ink);font-family:system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.5}button,input{font:inherit}button{cursor:pointer}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #b6975a;outline-offset:3px}button:disabled{cursor:default;opacity:.7}.shell{max-width:480px;margin:auto;min-height:100dvh;background:var(--paper);padding:22px 20px max(20px,env(safe-area-inset-bottom));box-shadow:0 0 56px #51452b14}.eyebrow{font-size:10px;font-weight:600;letter-spacing:.21em}.brand{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:15px;border-bottom:1px solid var(--line)}.brand-logo{width:84px;height:auto;display:block}.brand{background:var(--dark);padding:10px 14px;border-radius:6px}.brand .tag{color:#f5efd9}.tag{font-size:10px;border:1px solid #d6c6a5;color:#6d5730;padding:3px 7px;border-radius:20px;white-space:nowrap}h1,h2,p{margin:0}h1{font-family:Georgia,"Noto Serif TC",serif;font-size:32px;letter-spacing:.1em;font-weight:500;line-height:1.2;margin:7px 0 5px}h2{font-size:18px;font-weight:600}p{font-size:13px;color:var(--sub)}.intro{text-align:center;padding:19px 0 13px}.intro .eyebrow{color:#90713b}.lead{font-size:13px}.hero{border:1px solid #c7b483;border-radius:6px;background:#d7c49a;padding:6px;max-width:260px;aspect-ratio:1;margin:14px auto 16px;box-shadow:0 6px 18px #6451281a}.hero img{display:block;width:100%;height:100%;border-radius:2px;object-fit:cover}.mode-line{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.mode{background:transparent;color:var(--ink);border:1px solid var(--line);padding:10px 7px;border-radius:6px;font-size:13px}.mode[aria-pressed=true]{background:#e3e9df;border-color:#548171;font-weight:650}.primary,.secondary{width:100%;border-radius:6px;padding:12px 15px;font-weight:650;font-size:14px}.primary{background:var(--dark);color:#fff9e7;border:1px solid var(--dark)}.secondary{background:transparent;color:var(--ink);border:1px solid #bda77a}.subtle{background:none;border:none;color:var(--sub);text-decoration:underline;text-underline-offset:3px;font-size:12px;padding:10px}.stack{display:grid;gap:8px}.note{font-size:11px;color:var(--sub);text-align:center;line-height:1.55}.fine{padding:12px 0;border-top:1px solid var(--line);margin-top:18px}.game-top{display:flex;align-items:center;justify-content:space-between;margin:18px 0 12px}.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;flex:1}.metric{border-left:1px solid var(--line);padding-left:10px}.metric:first-child{border:0;padding-left:0}.metric small{display:block;color:#797061;font-size:11px}.metric strong{font-variant-numeric:tabular-nums;font-size:24px;line-height:1.2;font-weight:600}.target{display:flex;gap:12px;align-items:center;margin:9px 0 14px;padding:10px;background:#ede5d6;border:1px solid #e2d6bd;border-radius:6px}.target img{width:75px;height:75px;object-fit:cover;border-radius:3px;border:1px solid #bba67c}.target p{font-size:12px}.board{display:grid;grid-template-columns:repeat(var(--side,3),minmax(0,1fr));gap:3px;padding:5px;border-radius:6px;background:#ad9362;border:1px solid #a98b50;touch-action:none;user-select:none;max-width:380px;margin:0 auto;aspect-ratio:1;box-shadow:0 8px 20px #4e43231c}.tile{background-image:var(--art);border:1px solid #c8b782;border-radius:3px;position:relative;width:100%;height:100%;aspect-ratio:1;background-size:var(--picture-size,300%) var(--picture-size,300%);background-repeat:no-repeat;padding:0;touch-action:none;transition:box-shadow .12s,transform .12s}.tile.selected{box-shadow:inset 0 0 0 4px #fff2ba;transform:scale(.96);z-index:1}.tile.dragging{opacity:.65;transform:scale(.95)}.tile:focus-visible{outline:3px solid #f8e5a4;outline-offset:-4px}.tile:active{filter:brightness(1.06)}.board.complete{gap:0;padding:5px}.board.complete .tile{background-image:var(--art);border:0;border-radius:0;cursor:default;opacity:1}.status{min-height:24px;text-align:center;font-size:12px;color:var(--sub);padding:10px 0}.result{border:1px solid #c7b483;background:#fff9eb;border-radius:6px;padding:14px;margin-top:13px;text-align:center}.result .amount{font-size:32px;color:var(--ink);font-weight:600;margin:4px 0}.result .note{margin:5px 0 12px}.tools{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:4px}.tools button{flex:1}.upload{border-top:1px solid var(--line);margin-top:18px;padding-top:10px;font-size:12px}.upload summary{cursor:pointer;color:#5e665a}.upload input{display:block;max-width:100%;margin:10px 0;color:var(--sub);font-size:12px}.upload p{font-size:11px}.hide,[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media(max-width:350px){.shell{padding:16px 12px}.hero{max-width:200px}h1{font-size:27px}.metric strong{font-size:20px}.target img{width:58px;height:58px}}
 
 .mode,.subtle,.upload summary{min-height:44px;touch-action:manipulation}
 .upload summary{align-content:center}
@@ -19,6 +19,11 @@
 #stamp-total{text-align:center;font-size:15px;font-weight:650;color:var(--ink)}
 #other-modes{margin-top:16px}
 #other-modes summary{padding:10px 0;cursor:pointer}
+
+#endless-stats{text-align:center;padding:.4rem;font-variant-numeric:tabular-nums}
+.target p,#status,.tools button,#endless-stats{font-size:15px}
+.stamp{font-size:13px}
+#board .tile.selected{box-shadow:inset 0 0 0 4px #fff2ba,inset 0 0 0 6px #164b43}
 </style>
 </head>
 <body><main class="shell">
@@ -29,11 +34,13 @@
  <div id="stamp-grid" aria-label="選擇圖騰關卡"></div>
  <p id="stamp-total" aria-live="polite"></p>
  <button id="collect" class="primary"></button>
- <p class="note">首枚 100 點，之後每枚 100 點再加贈 100 點。同款只計一次。進度儲存在本瀏覽器。</p>
+ <button id="easy-round" class="secondary" hidden>繼續玩九宮格</button>
+ <p id="endless-stats" hidden></p>
+ <p class="note">首枚 100 點，之後每枚 100 點再加贈 100 點。同款只計一次。集滿八章，開啟不限次數的九宮格與十六格挑戰。</p>
 </section>
 <details id="other-modes"><summary>每日挑戰與自由練習</summary>
-<div class="hero"><img id="hero" width="1080" height="1080" alt="本次拼圖目標圖案"></div><div class="mode-line" role="group" aria-label="遊戲模式"><button id="daily" class="mode" aria-pressed="true">每日挑戰</button><button id="practice" class="mode" aria-pressed="false">靜享練習</button></div><p id="mode-note" class="note" style="margin:12px 0">每日固定題目，完成後顯示模擬點數。</p><div class="stack"><button class="primary" id="start">開始拼圖</button><p id="asset-status" class="note"></p></div></details></section>
-<section id="game" hidden><div class="game-top"><div class="metrics"><div class="metric"><small>模式</small><strong id="mode-label" style="font-size:16px">挑戰</strong></div><div class="metric"><small>步數</small><strong id="moves">0</strong></div><div class="metric"><small>用時</small><strong id="time">00:00</strong></div></div><button class="subtle" id="exit">返回</button></div><div class="target"><img id="target" alt="完整拼圖參考"><div><h2 style="font-size:15px">本局圖騰</h2><p>拖曳任意兩格交換，或依序點選兩格。沒有時間限制。</p><p id="date" style="margin-top:3px;font-size:10px"></p></div></div><div id="board" class="board" role="group" aria-label="九格交換拼圖"></div><div id="status" class="status" aria-live="polite">選擇一塊圖塊</div><div class="tools"><button class="secondary" id="restart">重新排列</button><button class="secondary" id="hint">放大參考</button></div><section id="result" class="result" hidden aria-live="polite"><div class="eyebrow">PATTERN COMPLETE</div><h2>作品完成</h2><div id="finish-stats" style="font-size:13px;color:#645e50;margin-top:5px"></div><div class="amount" id="award"></div><p id="award-detail" class="note"></p><div class="stack"><button class="primary" id="next-stamp" hidden>挑戰下一款</button><button id="share" class="primary">複製挑戰成績</button><button id="again" class="secondary">再玩一次（練習）</button></div></section></section>
+<div class="hero"><img id="hero" width="1080" height="1080" alt="本次拼圖目標圖案"></div><div class="mode-line" role="group" aria-label="遊戲模式"><button id="daily" class="mode" aria-pressed="true">每日挑戰</button><button id="practice" class="mode" aria-pressed="false">靜享練習</button></div><p id="mode-note" class="note" style="margin:12px 0">每日一款圖騰，每次開局重新洗牌。</p><div class="stack"><button class="primary" id="start">開始拼圖</button><p id="asset-status" class="note"></p></div></details></section>
+<section id="game" hidden><div class="game-top"><div class="metrics"><div class="metric"><small>模式</small><strong id="mode-label" style="font-size:16px">挑戰</strong></div><div class="metric"><small>步數</small><strong id="moves">0</strong></div><div class="metric"><small>用時</small><strong id="time">00:00</strong></div></div><button class="subtle" id="exit">返回</button></div><div class="target"><img id="target" alt="完整拼圖參考"><div><h2 style="font-size:15px">本局圖騰</h2><p>先點一塊，再點另一塊，就能交換位置。也可以拖過去。不限時。</p><p id="date" style="margin-top:3px;font-size:10px"></p></div></div><div id="board" class="board" role="group" aria-label="九格交換拼圖"></div><div id="status" class="status" aria-live="polite">選擇一塊圖塊</div><div class="tools"><button class="secondary" id="restart" title="同一張圖重新洗牌，步數從零開始">重新洗牌</button><button class="secondary" id="hint">放大參考</button></div><section id="result" class="result" hidden aria-live="polite"><div class="eyebrow">PATTERN COMPLETE</div><h2>作品完成</h2><div id="finish-stats" style="font-size:13px;color:#645e50;margin-top:5px"></div><div class="amount" id="award"></div><p id="award-detail" class="note"></p><div class="stack"><button class="primary" id="next-stamp" hidden>挑戰下一款</button><button id="share" class="primary">複製挑戰成績</button><button id="again" class="secondary">再玩一次（練習）</button></div></section></section>
 <details id="asset-tools" class="upload"><summary>測試素材：載入自有杯墊正面圖</summary><input id="upload" type="file" accept="image/png,image/jpeg,image/webp" aria-label="載入品牌杯墊圖片"><p>只在本機瀏覽器讀取；不會上傳。正方形中央裁切。自備圖只作練習。</p><button id="reset-art" class="subtle">恢復品牌杯墊</button></details>
 <footer class="fine note">原型不需登入、不接 LINE／SHOPLINE、不發放任何正式點數。<br>100 點＝NT$1；點數及每日資格僅作本機模擬。</footer>
 </main>
@@ -43,13 +50,39 @@
 const Core=(()=>{
  const SIZE=3,N=SIZE*SIZE;
  function taipeiDay(date=new Date()){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);const m=Object.fromEntries(p.map(x=>[x.type,x.value]));return `${m.year}-${m.month}-${m.day}`;}
- function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),16777619)}return h>>>0;}
- function rng(seed){let n=seed>>>0||1;return()=>{n^=n<<13;n^=n>>>17;n^=n<<5;return (n>>>0)/4294967296};}
- function solved(a,groups){return a.length===N&&a.every((v,i)=>groups[v]===groups[i]);}
- function shuffle(seed,groups){const r=rng(seed);let a;for(let tries=0;tries<100;tries++){a=Array.from({length:N},(_,i)=>i);for(let i=N-1;i>0;i--){let j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(!solved(a,groups))return a;}a=Array.from({length:N},(_,i)=>i);const k=groups.findIndex(g=>g!==groups[0]);if(k>0){[a[0],a[k]]=[a[k],a[0]];return a;}throw Error('此圖案全部分格相同，請選擇其他圖片。');}
- function exchange(a,i,j){if(i===j||i<0||j<0||i>=N||j>=N)return a;const b=a.slice();[b[i],b[j]]=[b[j],b[i]];return b;}
+ function solved(layout,groups){
+  return layout.length===groups.length && layout.every((piece,i)=>groups[piece]===groups[i]);
+ }
+ function shuffle(groups,lastLayout,currentLayout){
+  if(new Set(groups).size<2)throw Error('此圖案九格相同，請選擇其他圖片。');
+  const avoid=new Set([lastLayout,currentLayout]);
+  const unique=new Set(groups).size===groups.length;
+  // A full permutation is reachable because any two pieces can be exchanged.
+  while(true){
+   const layout=Array.from(groups.keys());
+   for(let i=layout.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [layout[i],layout[j]]=[layout[j],layout[i]];
+   }
+   const visible=layout.map(piece=>groups[piece]);
+   const misplaced=visible.filter((group,i)=>group!==groups[i]).length;
+   if(misplaced>=(unique?Math.min(5,groups.length):2) && !avoid.has(visible.join(',')))return layout;
+  }
+ }
+ function exchange(a,i,j){if(i===j||i<0||j<0||i>=a.length||j>=a.length)return a;const b=a.slice();[b[i],b[j]]=[b[j],b[i]];return b;}
+ // A cycle of k misplaced pieces takes k - 1 unrestricted swaps.
+ function minimumSwaps(layout){
+  const seen=new Set();
+  let cycles=0;
+  for(let i=0;i<layout.length;i++){
+   if(seen.has(i))continue;
+   cycles++;
+   for(let j=i;!seen.has(j);j=layout[j])seen.add(j);
+  }
+  return layout.length-cycles;
+ }
  function reward(moves){return moves<=4?500:moves<=6?300:moves<=9?200:100;}
- return {N,taipeiDay,hash,rng,solved,shuffle,exchange,reward};
+ return {N,taipeiDay,solved,shuffle,exchange,minimumSwaps,reward};
 })();
 </script>
 <script>
@@ -66,13 +99,43 @@ function coasterForDay(day){
 function coasterAt(index){
  const number=String(index+1).padStart(2,'0');
  return {
-  id:'coaster-'+number,
   src:'assets/brand/coasters/'+number+'.webp',
   label:'品牌杯墊 '+number,
   groups:Array.from({length:Core.N},(_,i)=>i)
  };
 }
-let sessionStamp=null;
+let sessionStamp=null,side=3,optimalMoves=0,roundNumber=0;
+const challengeScore={3:100,4:1000};
+function randomItem(items){return items[Math.floor(Math.random()*items.length)]}
+function challengeKey(size){return 'pm-proto:challenge:v1:'+size}
+function challengeRecord(size){
+ const value=get(challengeKey(size))||'0,0';
+ const [wins,best]=value.split(',').map(Number);
+ if(!Number.isSafeInteger(wins)||wins<1||!Number.isSafeInteger(best)||best<1)return {wins:0,best:0};
+ return {wins,best};
+}
+async function saveChallenge(size,steps){
+ const key=challengeKey(size);
+ function update(){
+  const {wins,best}=challengeRecord(size);
+  set(key,[wins+1,best?Math.min(best,steps):steps].join(','));
+ }
+ // Serialize two tabs finishing the same difficulty on the hosted site.
+ if(navigator.locks)await navigator.locks.request(key,update);
+ else update();
+}
+function progressText(){
+ const easy=challengeRecord(3),hard=challengeRecord(4);
+ return '挑戰完成 '+(easy.wins+hard.wins)+' 局 · 累積 '+(easy.wins*challengeScore[3]+hard.wins*challengeScore[4]).toLocaleString()+' 挑戰分';
+}
+function startChallenge(size){
+ const last=Number(get('pm-proto:last-challenge-art')??-1);
+ const picks=Array.from({length:COASTER_COUNT},(_,i)=>i).filter(i=>i!==last);
+ const index=randomItem(picks);
+ set('pm-proto:last-challenge-art',String(index));
+ start('endless',Core.taipeiDay(),index,size);
+}
+$('easy-round').onclick=()=>startChallenge(3);
 function stampKey(index){return 'pm-proto:stamps:v1:'+index}
 function earned(index){return get(stampKey(index))==='1'}
 function stampSummary(){
@@ -89,14 +152,17 @@ function renderAlbum(){
  const {count,points,next}=stampSummary();
  $('stamp-count').textContent=count+' / '+COASTER_COUNT;
  $('stamp-total').textContent='累積 '+points.toLocaleString()+' 模擬點 · NT$'+(points/100)+' 面額示意';
- $('collect').textContent=next===null?'八款集滿 · 再玩一局':count?'繼續集章':'開始集章';
+ $('collect').textContent=next===null?'進階挑戰 · 4 × 4':count?'繼續集章':'開始集章';
+ $('easy-round').hidden=next!==null;
+ $('endless-stats').hidden=next!==null;
+ if(next===null)$('endless-stats').textContent=progressText()+'。九宮格每局 100 分，十六格每局 1,000 分。';
  const grid=$('stamp-grid');
  if(!grid.childElementCount){
   for(let index=0;index<COASTER_COUNT;index++){
    const card=document.createElement('button');
    card.type='button';
    card.className='stamp';
-   card.onclick=()=>start('stamps',false,Core.taipeiDay(),index);
+   card.onclick=()=>start('stamps',Core.taipeiDay(),index);
    const art=document.createElement('span');
    art.style.backgroundPosition=(index%4*100/3)+'% '+Math.floor(index/4)*100+'%';
    card.append(art,document.createTextNode(''));
@@ -112,36 +178,47 @@ function renderAlbum(){
  });
 }
 function nextStamp(){
- const {next}=stampSummary();
- if(next===null && !$('game').hidden){showHome();return}
- start('stamps',false,Core.taipeiDay(),next??0);
+ const remaining=Array.from({length:COASTER_COUNT},(_,i)=>i).filter(i=>!earned(i));
+ if(!remaining.length){startChallenge(4);return}
+ start('stamps',Core.taipeiDay(),randomItem(remaining));
 }
 $('collect').onclick=nextStamp;
-$('next-stamp').onclick=nextStamp;
+$('next-stamp').onclick=()=>sessionMode==='endless'?startChallenge(side):nextStamp();
 window.addEventListener('storage',()=>{if(!$('home').hidden)renderAlbum()});
 let customArt=null,mode='daily',tiles=[],selected=-1,moves=0,startAt=0,elapsed=0,active=false,finished=false,timer=null,sessionDay='',sessionMode='',sessionGroups=[],drag=null,handledPointerTile=null;
 const mem={};function get(k){try{return localStorage.getItem(k)||mem[k]||null}catch{return mem[k]||null}}function set(k,v){mem[k]=v;try{localStorage.setItem(k,v)}catch{}}function dailyKey(d){return 'pm-proto:daily:'+d}function formatTime(sec){return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`};function drawClock(){elapsed=Math.floor((performance.now()-startAt)/1000);$('time').textContent=formatTime(elapsed)}
-function modeSelect(m){mode=m;$('daily').setAttribute('aria-pressed',String(m==='daily'));$('practice').setAttribute('aria-pressed',String(m==='practice'));$('mode-note').textContent=m==='practice'?'不限時、不發模擬點數，可反覆練習。':customArt?'自備圖片只作練習，不模擬每日領取。':get(dailyKey(Core.taipeiDay()))?'今日已模擬領取，可繼續練習。':'每日固定題目，完成後顯示模擬點數。'}
+function modeSelect(m){mode=m;$('daily').setAttribute('aria-pressed',String(m==='daily'));$('practice').setAttribute('aria-pressed',String(m==='practice'));$('mode-note').textContent=m==='practice'?'不限時、不發模擬點數，可反覆練習。':customArt?'自備圖片只作練習，不模擬每日領取。':get(dailyKey(Core.taipeiDay()))?'今日已模擬領取，可繼續練習。':'每日一款圖騰，每次開局重新洗牌。'}
 function showHome(){clearInterval(timer);active=false;finished=false;drag=null;$('game').hidden=true;$('home').hidden=false;$('asset-tools').hidden=false;const artwork=customArt||coasterForDay(Core.taipeiDay());
  $('hero').src=artwork.src;
  $('hero').alt=artwork.label;
  $('asset-status').textContent=artwork.label;
  modeSelect(mode);renderAlbum();}
-function start(m=mode,random=false,day=Core.taipeiDay(),stamp=null){
+function start(m=mode,day=Core.taipeiDay(),stamp=null,size=3){
  clearInterval(timer);
+ roundNumber++;
+ side=size;
  sessionDay=day;
  sessionStamp=stamp;
  const artwork=stamp===null?(customArt||coasterForDay(day)):coasterAt(stamp);
- sessionMode=m==='stamps'?'stamps':m==='daily'&&!customArt&&!get(dailyKey(day))?'daily':'practice';
- sessionGroups=artwork.groups;
- let seed=Core.hash(day+'|'+artwork.id+'|v1');
- if(sessionMode==='practice'&&random)seed=Core.hash(String(performance.now())+String(Math.random()));
- tiles=Core.shuffle(seed,sessionGroups);selected=-1;moves=0;elapsed=0;startAt=performance.now();active=true;finished=false;drag=null;handledPointerTile=null;$('home').hidden=true;$('asset-tools').hidden=true;$('game').hidden=false;$('result').hidden=true;$('mode-label').textContent=sessionMode==='stamps'?'集章':sessionMode==='daily'?'每日':'練習';$('date').textContent=day+' · '+artwork.label;$('target').src=artwork.src;$('large').src=artwork.src;$('moves').textContent='0';$('time').textContent='00:00';$('board').classList.remove('complete');$('board').style.setProperty('--art',`url("${artwork.src}")`);$('share').textContent='複製挑戰成績';$('restart').disabled=false;$('status').textContent='選擇一塊圖塊';render();timer=setInterval(drawClock,1000);
+ sessionMode=m==='endless'||m==='stamps'?m:m==='daily'&&!customArt&&!get(dailyKey(day))?'daily':'practice';
+ const groups=side===3?artwork.groups:Array.from({length:side*side},(_,i)=>i);
+ const key='pm-proto:last-layout:'+side;
+ const current=tiles.map(i=>sessionGroups[i]).join(',');
+ tiles=Core.shuffle(groups,get(key),current);
+ set(key,tiles.map(i=>groups[i]).join(','));
+ sessionGroups=groups;
+ if(sessionMode==='endless')optimalMoves=Core.minimumSwaps(tiles);
+ board.style.setProperty('--side',side);
+ board.style.setProperty('--picture-size',side*100+'%');
+ board.setAttribute('aria-label',side+' 乘 '+side+' 交換拼圖');
+ $('again').textContent=sessionMode==='endless'?(side===4?'換玩九宮格':'試試十六格'):'再玩一次（練習）';
+ selected=-1;moves=0;elapsed=0;startAt=performance.now();active=true;finished=false;drag=null;handledPointerTile=null;$('home').hidden=true;$('asset-tools').hidden=true;$('game').hidden=false;$('result').hidden=true;$('mode-label').textContent=sessionMode==='endless'?side+' × '+side:sessionMode==='stamps'?'集章':sessionMode==='daily'?'每日':'練習';$('date').textContent=day+' · '+artwork.label;$('target').src=artwork.src;$('large').src=artwork.src;$('moves').textContent='0';$('time').textContent='00:00';$('board').classList.remove('complete');$('board').style.setProperty('--art',`url("${artwork.src}")`);$('share').textContent='複製挑戰成績';$('restart').disabled=false;$('status').textContent='選擇一塊圖塊';render();timer=setInterval(drawClock,1000);
 }
 const board=$('board');
 function render(){
- if(!board.childElementCount){
-  for(let i=0;i<Core.N;i++){
+ if(board.childElementCount!==tiles.length){
+  board.replaceChildren();
+  for(let i=0;i<tiles.length;i++){
    const tile=document.createElement('button');
    tile.type='button';
    tile.className='tile';
@@ -154,7 +231,7 @@ function render(){
   const tile=board.children[index];
   if(tile.dataset.tile!==String(value)){
    tile.dataset.tile=value;
-   tile.style.backgroundPosition=`${value%3*50}% ${Math.floor(value/3)*50}%`;
+   tile.style.backgroundPosition=`${value%side*100/(side-1)}% ${Math.floor(value/side)*100/(side-1)}%`;
   }
   const pressed=selected===index;
   if(tile.getAttribute('aria-pressed')!==String(pressed)){
@@ -209,7 +286,20 @@ board.addEventListener('lostpointercapture',endPointer);
 board.addEventListener('pointerup',endPointer);
 function choose(i){if(!active)return;if(selected===i){selected=-1;render();$('status').textContent='選擇一塊圖塊';return}if(selected<0){selected=i;render();$('status').textContent='選擇另一塊，交換位置';$('board').children[i]?.focus({preventScroll:true});return}swap(selected,i)}
 function swap(i,j){if(!active||i===j)return;tiles=Core.exchange(tiles,i,j);moves++;selected=-1;$('moves').textContent=moves;$('status').textContent='選擇下一塊圖塊';if(Core.solved(tiles,sessionGroups))complete();else {render();$('board').children[j]?.focus({preventScroll:true})}}
-function complete(){drawClock();clearInterval(timer);active=false;finished=true;$('board').classList.add('complete');$('restart').disabled=true;render();$('status').textContent='圖騰已還原';$('finish-stats').textContent=`${moves} 步 · ${formatTime(elapsed)}`;$('next-stamp').hidden=sessionMode!=='stamps';
+async function complete(){drawClock();clearInterval(timer);active=false;finished=true;$('board').classList.add('complete');$('restart').disabled=true;render();$('status').textContent='圖騰已還原';$('finish-stats').textContent=`${moves} 步 · ${formatTime(elapsed)}`;$('next-stamp').hidden=sessionMode!=='stamps';
+ if(sessionMode==='endless'){
+  const completedRound=roundNumber;
+  await saveChallenge(side,moves);
+  if(!finished||roundNumber!==completedRound)return;
+  $('finish-stats').textContent=moves+' 步完成 · 本題最少 '+optimalMoves+' 步';
+  $('award').textContent='+'+challengeScore[side].toLocaleString()+' 挑戰分';
+  $('award-detail').textContent=progressText()+'。這個難度最少用了 '+challengeRecord(side).best+' 步。挑戰分僅記錄遊戲成績。';
+  $('next-stamp').hidden=false;
+  $('next-stamp').textContent='下一題 · '+side+' × '+side;
+  $('result').hidden=false;
+  $('result').scrollIntoView({block:'nearest'});
+  return;
+ }
  if(sessionMode==='stamps'){
   const previous=stampSummary();
   const isNew=!earned(sessionStamp);
@@ -219,13 +309,14 @@ function complete(){drawClock();clearInterval(timer);active=false;finished=true;
   $('award').textContent=isNew?'集章成功 · +'+gain+' 模擬點':'已集過這枚章';
   const detail=isNew?(count===1?'首枚 100 點。':'新章 100 點＋集章加贈 100 點。'):'本次加點 0。';
   $('award-detail').textContent=detail+'已集 '+count+'/8 枚，累積 '+points+' 模擬點（NT$'+points/100+' 面額示意）。';
-  $('next-stamp').textContent=next===null?'八款集滿 · 查看集章冊':'挑戰下一款';
+  if(next===null)$('again').textContent='繼續玩九宮格';
+  $('next-stamp').textContent=next===null?'八款集滿 · 試試 4 × 4':'挑戰下一款';
   $('result').hidden=false;
   $('result').scrollIntoView({block:'nearest'});
   return;
  }
  let points=0;if(sessionMode==='daily'&&Core.taipeiDay()===sessionDay&&!get(dailyKey(sessionDay))){points=Core.reward(moves);set(dailyKey(sessionDay),JSON.stringify({points,moves,elapsed}))}$('award').textContent=points?`${points} 點（模擬）`:'練習完成';$('award-detail').textContent=points?`折抵面額示意 NT$${(points/100).toFixed(0)}。沒有實際發點。`:'本局不發點；不影響正式會員帳戶。';$('result').hidden=false;}
 async function loadArt(file){if(!file||!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>12*1024*1024)throw Error('請選擇 12MB 以內的 PNG／JPEG／WebP 圖片。');const image=await createImageBitmap(file);try{const c=document.createElement('canvas');c.width=c.height=360;const ctx=c.getContext('2d',{willReadFrequently:true});const s=Math.min(image.width,image.height);ctx.fillStyle='#f5f0e6';ctx.fillRect(0,0,360,360);ctx.drawImage(image,(image.width-s)/2,(image.height-s)/2,s,s,0,0,360,360);const imgs=[],g=[];for(let i=0;i<9;i++){const data=ctx.getImageData(i%3*120,Math.floor(i/3)*120,120,120).data;let eq=imgs.findIndex(prev=>prev.every((v,j)=>v===data[j]));if(eq<0){eq=imgs.length;imgs.push(data)}g.push(eq)}if(imgs.length===1)throw Error('此圖案九格相同，無法形成可玩拼圖。');const src=c.toDataURL('image/png');
- customArt={src,id:'local-'+Core.hash(src).toString(16),label:'已載入自備圖',groups:g};mode='practice';$('other-modes').open=true;showHome();}finally{image.close()}}
-$('daily').onclick=()=>modeSelect('daily');$('practice').onclick=()=>modeSelect('practice');$('start').onclick=()=>start(mode,mode==='practice');$('exit').onclick=showHome;$('restart').onclick=()=>start(sessionMode,sessionMode==='practice',sessionDay,sessionStamp);$('again').onclick=()=>{mode='practice';start('practice',true,sessionDay,sessionStamp)};$('hint').onclick=()=>$('preview').showModal();$('close-preview').onclick=()=>$('preview').close();$('upload').onchange=async e=>{try{await loadArt(e.target.files[0])}catch(err){$('asset-status').textContent=err.message}finally{e.target.value=''}};$('reset-art').onclick=()=>{customArt=null;showHome()};$('share').onclick=async()=>{const msg=`我完成了鉑翡斯摩洛藝境原型：${moves} 步、${formatTime(elapsed)}！這是內部測試成績。`;try{await navigator.clipboard.writeText(msg);$('share').textContent='已複製測試成績'}catch{window.prompt('複製以下測試成績',msg)}};showHome();
+ customArt={src,label:'已載入自備圖',groups:g};mode='practice';$('other-modes').open=true;showHome();}finally{image.close()}}
+$('daily').onclick=()=>modeSelect('daily');$('practice').onclick=()=>modeSelect('practice');$('start').onclick=()=>start(mode);$('exit').onclick=showHome;$('restart').onclick=()=>start(sessionMode,sessionDay,sessionStamp,side);$('again').onclick=()=>{if(sessionMode==='endless'){startChallenge(side===3?4:3);return}if(sessionMode==='stamps'&&stampSummary().next===null){startChallenge(3);return}mode='practice';start('practice',sessionDay,sessionStamp)};$('hint').onclick=()=>$('preview').showModal();$('close-preview').onclick=()=>$('preview').close();$('upload').onchange=async e=>{try{await loadArt(e.target.files[0])}catch(err){$('asset-status').textContent=err.message}finally{e.target.value=''}};$('reset-art').onclick=()=>{customArt=null;showHome()};$('share').onclick=async()=>{const msg=`我完成了鉑翡斯摩洛藝境原型：${moves} 步、${formatTime(elapsed)}！這是內部測試成績。`;try{await navigator.clipboard.writeText(msg);$('share').textContent='已複製測試成績'}catch{window.prompt('複製以下測試成績',msg)}};showHome();
 </script></body></html>
