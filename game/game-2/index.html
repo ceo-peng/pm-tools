@@ -86,28 +86,56 @@ soundButton.onclick=()=>{
   showSound();
   try { localStorage.setItem('pm.harvest.sound',soundOn?'on':'off'); } catch {}
   if (soundOn) unlockAudio();
-  else if (audio) audio.suspend().catch(()=>{});
+  else {silence();if (audio) audio.suspend().catch(()=>{});}
 };
 showSound();
-function chime(stone, milestone) {
-  if (!soundOn || audio?.state!=='running') return;
-  const scale=[392,494,587,740,880];
-  const base=stone?147:scale[Math.min(streak-1,scale.length-1)];
-  const notes=milestone?[base,base*1.25,base*1.5]:[base];
+const voices = new Set();
+function silence() {
+  for (const voice of voices) {
+    voice.disconnect();
+    voice.stop();
+  }
+  voices.clear();
+}
+function phrase(notes, {spacing=.075, length=.16, volume=.055, type='sine'}={}) {
+  if (!soundOn || audio?.state!=='running' || document.hidden) return;
+  const start=audio.currentTime;
   notes.forEach((frequency,i)=>{
-    const t=audio.currentTime+i*.055;
+    const t=start+i*spacing;
     const voice=audio.createOscillator(), gain=audio.createGain();
-    voice.type=stone?'triangle':'sine';
+    voice.type=type;
     voice.frequency.value=frequency;
     gain.gain.setValueAtTime(.001,t);
-    gain.gain.exponentialRampToValueAtTime(.07,t+.012);
-    gain.gain.exponentialRampToValueAtTime(.001,t+.19);
-    voice.connect(gain); gain.connect(audio.destination);
-    voice.onended=()=>{ voice.disconnect();gain.disconnect(); };
-    voice.start(t);voice.stop(t+.20);
+    gain.gain.exponentialRampToValueAtTime(volume,t+.01);
+    gain.gain.exponentialRampToValueAtTime(.001,t+length);
+    voice.connect(gain);gain.connect(audio.destination);
+    voices.add(voice);
+    voice.onended=()=>{voices.delete(voice);voice.disconnect();gain.disconnect();};
+    voice.start(t);voice.stop(t+length+.01);
   });
 }
-
+function chime(stone, milestone) {
+  if (stone) {phrase([147],{type:'triangle'});return;}
+  if (milestone) {phrase([587,740,880],{length:.22});return;}
+  if (mode==='active' && charge===2) {phrase([494,659],{spacing:.11});return;}
+  const scale=[392,494,587,740,880];
+  phrase([scale[Math.min(streak-1,scale.length-1)]]);
+}
+function rhythm(before, now) {
+  if (mode!=='active') return;
+  const left=Math.ceil(duration-now);
+  if (left<=5 && left>0 && left!==Math.ceil(duration-before)) {
+    phrase(left<=2?[262,330]:[262],{spacing:.14,length:.08,volume:.04,type:'triangle'});
+    return;
+  }
+  if (rushing()) {
+    const start=rushEnd-rushDuration;
+    const beat=Math.floor((now-start)/.5);
+    if (beat!==Math.floor((before-start)/.5)) {
+      phrase([beat%2===0?196:294],{length:.105,volume:.033,type:'triangle'});
+    }
+  }
+}
 
 function measureBottle() {
   // Map the source photograph’s shoulder seam to the on-screen bottle.
@@ -420,6 +448,8 @@ function advance(delta) {
 }
 function finish() {
   state='done';pointer=null;
+  silence();
+  if (mode==='active') phrase([523,659,784,1046],{spacing:.09,length:.25,volume:.045});
   const key=mode==='active'?'pm.golden-harvest.best.v3.active':'pm.golden-harvest.best.v2.calm';
   let best=score;
   try {
@@ -446,6 +476,7 @@ function tick(now) {
   previous=now;elapsed+=delta;
   advance(delta);advanceFill(delta);
   if (elapsed>=duration) {finish();return;}
+  rhythm(elapsed-delta,elapsed);
   el('seconds').textContent=Math.ceil(duration-elapsed);
   if (elapsed>=nextSpawn) {
     if (rushing()) {
@@ -463,18 +494,19 @@ function tick(now) {
 }
 function pause() {
   if (state!=='running') return;
-  state='paused';pointer=null;cancelAnimationFrame(frame);
+  state='paused';pointer=null;cancelAnimationFrame(frame);silence();
   el('position').disabled=true;el('pause').textContent='繼續';
   el('sceneTitle').textContent='已暫停';el('sceneTitle').hidden=false;
 }
 el('pause').onclick=()=>{
   if (state==='running') {pause();return;}
   if (state!=='paused') return;
-  state='running';el('position').disabled=false;el('sceneTitle').hidden=true;
+  unlockAudio();state='running';el('position').disabled=false;el('sceneTitle').hidden=true;
   el('pause').textContent='暫停';previous=performance.now();frame=requestAnimationFrame(tick);
 };
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
-window.addEventListener('pagehide',pause);
+function leavePage() {pause();silence();}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)leavePage();});
+window.addEventListener('pagehide',leavePage);
 el('start').onclick=()=>{
   if (state==='running'||state==='paused') return;
   mode=document.querySelector('input[name=mode]:checked').value;
@@ -485,7 +517,7 @@ el('start').onclick=()=>{
   el('position').disabled=false;el('position').value=50;
   el('field').classList.add('playing');
   el('caption').textContent=mode==='calm'?'每接 1 滴得 1 分，60 滴裝滿一瓶。':'連接三滴開啟黃金雨，雨中每滴 3 分。避開砂石。';
-  fillShown=fullUntil=0;charge=rushEnd=rushes=0;unlockAudio();phaseDisplay();
+  silence();fillShown=fullUntil=0;charge=rushEnd=rushes=0;unlockAudio();phaseDisplay();
   resize();
   addItem(false,.43,.5);addItem(false,.14);
   previous=performance.now();draw();frame=requestAnimationFrame(tick);
