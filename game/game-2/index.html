@@ -9,12 +9,12 @@
 main{max-width:466px;margin:auto;padding:12px 16px 24px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #c9c3ad;padding-bottom:8px}
 header img{width:62px;height:41px;object-fit:contain}.english{font:12px/1.4 Georgia,serif;color:#725724;letter-spacing:.15em}
 h1{font:500 clamp(31px,8vw,42px)/1.13 Georgia,"Songti TC","Noto Serif CJK TC",serif;margin:0;letter-spacing:.08em}
-.intro{display:flex;justify-content:space-between;align-items:baseline;margin:15px 0 10px;gap:4px}
-#field{position:relative;width:100%;height:clamp(235px,44svh,410px);overflow:hidden;isolation:isolate;color:#fff5d7;border-radius:68px 68px 12px 12px;background:radial-gradient(ellipse at 50% 97%,#528479 0%,transparent 50%),radial-gradient(ellipse at 0% 18%,#2e6451,transparent 53%),linear-gradient(150deg,#173e34,#0b2725 65%,#1b493f);box-shadow:inset 0 0 0 1px #527262}
+.intro{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 14px;gap:4px}
+#field{position:relative;width:100%;height:clamp(244px,48svh,442px);overflow:hidden;isolation:isolate;color:#fff5d7;border-radius:68px 68px 12px 12px;background:radial-gradient(ellipse at 50% 97%,#528479 0%,transparent 50%),radial-gradient(ellipse at 0% 18%,#2e6451,transparent 53%),linear-gradient(150deg,#173e34,#0b2725 65%,#1b493f);box-shadow:inset 0 0 0 1px #527262}
 #field:before,#field:after{content:"";position:absolute;pointer-events:none;z-index:-1;left:6%;right:6%;top:5%;bottom:-48%;border:1px solid #e5cd8337;border-radius:50% 50% 0 0}#field:after{left:9%;right:9%;top:8%;border-color:#e5cd831c}
 #bottle{pointer-events:none;position:absolute;bottom:3%;left:50%;transform:translateX(-50%);height:85%;aspect-ratio:335/493;max-width:62%;pointer-events:none}
 main.in-round{position:fixed;inset:0;width:100%;max-width:600px;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);overflow:hidden}
-.in-round header{min-height:46px;gap:8px;padding:0 8px;flex:none;border:0}
+.in-round header{min-height:46px;margin-bottom:4px;gap:8px;padding:0 8px;flex:none;border:0}
 .in-round header img,.in-round .intro{display:none}
 .in-round #hud{display:contents}
 .in-round #sound{order:1;min-width:44px;padding:0 3px}
@@ -27,14 +27,15 @@ main.in-round{position:fixed;inset:0;width:100%;max-width:600px;height:100vh;hei
 #sceneTitle{position:absolute;top:13%;left:0;right:0;text-align:center;margin:0;font:19px/1.4 Georgia,"Songti TC",serif;letter-spacing:.12em;pointer-events:none}
 #caption{position:absolute;inset:19% 0 auto;overflow:hidden;margin:0;pointer-events:none;text-align:center;color:#fff9e9;font-weight:750;font-size:clamp(19px,5.4vw,24px);line-height:1.25;text-shadow:0 1px 3px #142f32,1px 0 2px #142f32,-1px 0 2px #142f32}
 #caption span{display:block;width:100%;padding:0 14px;text-wrap:balance}
-#field.playing #caption{top:40px}
-#field.playing #caption span{animation:sky-words 3.8s linear both}
+#field.playing #caption{top:max(44px,var(--lane,36%));display:flex;justify-content:center}
+#field.playing #caption span{flex:none;width:max-content;padding:0;white-space:nowrap;font-size:min(clamp(19px,5.4vw,25px),calc((var(--track,320px) - 14px) / var(--length,16)));animation:sky-words 3.8s linear both}
 #caption:is([data-kind=rain],[data-kind=streak],[data-kind=flow],[data-kind=master],[data-kind=record]){color:#ffe6a2}
-@keyframes sky-words{0%{transform:translateX(100%);opacity:0}16%{transform:translateX(1%);opacity:1}78%{transform:translateX(-1%);opacity:1}100%{transform:translateX(-100%);opacity:0}}
+@keyframes sky-words{0%{transform:translateX(calc(var(--track)/2 + 50%));opacity:0}22%{transform:translateX(6%);opacity:1}75%{transform:translateX(-6%);opacity:1}100%{transform:translateX(calc(var(--track)/-2 - 50%));opacity:0}}
 #field.paused #caption{visibility:hidden}#field.paused #caption span{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){#field.playing #caption span{animation:none}}
+@media(prefers-reduced-motion:reduce){#field.playing #caption{top:35%}#field.playing #caption span{animation:none}}
 #field:not(.playing) #sceneTitle{top:5%}
 #scoreGroup{display:grid;line-height:1.2}#combo{font-size:13px;font-weight:700;color:#78511e}
+#setup{margin-top:clamp(16px,2.2svh,22px)}
 fieldset{display:flex;gap:8px;border:0;margin:0;padding:0}legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 label{position:relative;flex:1;cursor:pointer}label input{position:absolute;opacity:0}label span{display:block;padding:8px 10px;border:1px solid #c6c3ae;border-radius:8px;background:#fffdf5;font-weight:650}label small{display:block;color:#58675d;font-weight:400}input:checked+span{border:2px solid #35654f;padding:7px 9px;background:#e4ebdf}input:focus-visible+span{outline:3px solid #b28224}
 button{cursor:pointer;font:inherit}.primary,#pause{min-height:44px;border-radius:8px}.primary{margin-top:10px;width:100%;border:0;background:#184f41;color:white;font-weight:650;letter-spacing:.08em}
@@ -44,7 +45,7 @@ button{cursor:pointer;font:inherit}.primary,#pause{min-height:44px;border-radius
 #sound{font-size:14px;min-width:64px;min-height:44px;background:transparent;border:0;color:#555c4c}
 #phase{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-size:14px;line-height:1.3;font-weight:650;color:#f4e6b5;background:#17392fdd;border:1px solid #897e52;border-radius:24px;padding:4px 12px;pointer-events:none}
 #field.rush{box-shadow:inset 0 0 32px 3px #e1ac4680,inset 0 0 0 2px #f2d588}#field.rush #phase{background:#f4d681;color:#543d17}
-#scenery{z-index:-2;pointer-events:none}#place{color:#64562e;font-size:14px}#field:before,#field:after{opacity:.38}#field.rush{outline:2px solid #d7a344;outline-offset:-2px}
+#scenery{z-index:-2;pointer-events:none}#atmosphere{z-index:-1;pointer-events:none}#place{color:#64562e;font-size:14px}#field:before,#field:after{opacity:.38}#field.rush{outline:2px solid #d7a344;outline-offset:-2px}
 #phase{white-space:nowrap}#sceneTitle{text-shadow:0 1px 4px #173328}
 @media(max-width:350px){fieldset{gap:5px}fieldset label span{padding:8px}fieldset label input:checked+span{padding:7px}}
 #field[data-title] #sceneTitle{color:#fff1c2;font-weight:650}
@@ -59,7 +60,7 @@ button{cursor:pointer;font:inherit}.primary,#pause{min-height:44px;border-radius
 <div id="hud" hidden><span><b id="seconds">45</b> 秒</span><span id="scoreGroup"><span><b id="score">0</b> 分</span><small id="combo">連接 0</small></span><span id="volume">入瓶 0 滴</span><button id="pause">暫停</button></div>
 <button type="button" id="sound" aria-label="音效" aria-pressed="true">音效 開</button></header>
 <div class="intro"><h1>金色植萃</h1><span id="place"></span></div>
-<div id="field"><canvas id="scenery" aria-hidden="true"></canvas><div id="bottle" aria-hidden="true"></div><canvas id="gameCanvas" role="img" aria-label="透明八角瓶，接到金滴時液面會上升"></canvas><div id="targets" role="slider" tabindex="-1" aria-label="瓶子左右位置" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-disabled="true"></div><span id="phase" hidden></span><p id="caption" role="status" aria-atomic="true">按住瓶身左右拖，接住金滴。</p><p id="sceneTitle">仙人掌籽金萃油</p></div>
+<div id="field"><canvas id="scenery" aria-hidden="true"></canvas><canvas id="atmosphere" aria-hidden="true"></canvas><div id="bottle" aria-hidden="true"></div><canvas id="gameCanvas" role="img" aria-label="透明八角瓶，接到金滴時液面會上升"></canvas><div id="targets" role="slider" tabindex="-1" aria-label="瓶子左右位置" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-disabled="true"></div><span id="phase" hidden></span><p id="caption" role="status" aria-atomic="true">按住瓶身左右拖，接住金滴。</p><p id="sceneTitle">仙人掌籽金萃油</p></div>
 <div id="result" hidden role="status"><h2>接油完成</h2><p id="summary"></p><div id="collection"><span id="badgeCount"></span><ul id="badges" aria-label="本機成就徽章"></ul></div></div>
 <section id="setup"><fieldset><legend>選擇玩法</legend>
 <label><input type="radio" name="mode" value="active" checked><span>活力<small>三滴開金雨</small></span></label>
@@ -142,12 +143,17 @@ const nextTip=makeDeck([
   '連接越多，每滴分數越高。','往金滴下方滑，讓它來找你。',
   '瓶口對準，等一聲叮！','左右慢慢移，你來掌舵。'
 ]);
+const nextCaptionLane=makeDeck([26,33,41,48]);
 let lastLine=0, pendingLine=null, lastTier=null;
 function displayLine(text, kind) {
   const caption=el('caption');
   const words=document.createElement('span');
   words.textContent=text;
   caption.dataset.kind=kind;
+  if (state==='running') {
+    caption.style.setProperty('--lane',nextCaptionLane()+'%');
+    caption.style.setProperty('--length',String(Array.from(text).length));
+  }
   caption.replaceChildren(words);
   lastLine=elapsed;
 }
@@ -262,54 +268,86 @@ function drawScenery() {
   shade.addColorStop(0,'#09252728');shade.addColorStop(.53,'#0c2d2b34');shade.addColorStop(1,'#092f30b8');
   pen.fillStyle=shade;pen.fillRect(0,top,400,bottom-top);
   document.getElementById('place').textContent=scenes[scene].label;
+  const motionScale=Math.min(dpr,1.5);
+  atmosphere.width=Math.round(w*motionScale);atmosphere.height=Math.round(h*motionScale);
+  renderAtmosphere();
 }
 
-// Only these small details move. The landscape stays on its cached canvas.
+const atmosphere=document.getElementById('atmosphere');
+const airPen=atmosphere.getContext('2d');
+let airTime=0, airTimer=null, lastAirFrame=0;
+function renderAtmosphere() {
+  airPen.clearRect(0,0,atmosphere.width,atmosphere.height);
+  if (atmosphere.width && atmosphere.height) paintAtmosphere(airPen,atmosphere.width,atmosphere.height,reduceMotion ? 0 : airTime);
+}
+function stopAtmosphere() {
+  clearInterval(airTimer);airTimer=null;
+}
+function syncAtmosphere() {
+  if (reduceMotion || document.hidden || state==='paused') {
+    stopAtmosphere();renderAtmosphere();return;
+  }
+  if (airTimer!==null) return;
+  lastAirFrame=performance.now();
+  airTimer=setInterval(()=>{
+    const now=performance.now();
+    airTime+=Math.min(.2,(now-lastAirFrame)/1000);lastAirFrame=now;
+    renderAtmosphere();
+  },50);
+}
+
+// The soft, moving shapes are on a separate layer from the sharp gold drops.
 function paintAtmosphere(pen,w,h,time) {
   pen.save();
   frameScenery(pen,w,h);
   pen.lineCap='round';
   if (scene==='coast') {
-    for (const [x,y,size,phase] of [[286,189,.86,0],[345,208,.66,1.6]]) {
-      pen.save();
-      pen.translate(x+7*Math.sin(time*.23+phase),y+1.3*Math.sin(time*.77+phase));
-      pen.scale(size,size);
-      pen.rotate(.026*Math.sin(time*.7+phase));
-      pen.fillStyle='#a9beb7';pen.beginPath();
-      pen.moveTo(0,-26);pen.quadraticCurveTo(-4,-12,-16,0);pen.lineTo(0,0);pen.fill();
-      pen.fillStyle='#344e52';pen.beginPath();pen.moveTo(-20,2);pen.lineTo(9,2);
-      pen.quadraticCurveTo(4,9,-12,7);pen.fill();
-      pen.restore();
+    for (let i=0;i<4;i++) {
+      const x=(time*(8+i)+i*109)%580-95, y=201+9*i;
+      pen.beginPath();pen.moveTo(x,y);
+      pen.bezierCurveTo(x+25,y-7,x+52,y+6,x+93,y-3);
+      pen.bezierCurveTo(x+53,y+11,x+24,y-2,x,y+2);
+      pen.fillStyle='#b5e5d14d';pen.fill();
     }
-    pen.strokeStyle='#cfdfc65e';
-    for (let i=0;i<7;i++) {
-      const wave=Math.sin(time*.62+i);
-      const x=265+(i*37)%79+wave*3, y=199+i*4.2;
-      pen.beginPath();pen.moveTo(x,y);pen.lineTo(x+8+4*wave,y);pen.stroke();
+    for (const [x,y,size,phase] of [[249,185,1.08,0],[339,207,.82,1.6]]) {
+      pen.save();
+      pen.translate(x+30*Math.sin(time*.34+phase),y+2.8*Math.sin(time*1.2+phase));
+      pen.scale(size,size);
+      pen.rotate(.07*Math.sin(time*.9+phase));
+      pen.fillStyle='#d3d8bd';pen.beginPath();
+      pen.moveTo(0,-27);pen.quadraticCurveTo(-4,-12,-16,0);pen.lineTo(0,0);pen.fill();
+      pen.fillStyle='#334b4d';pen.beginPath();pen.moveTo(-20,2);pen.lineTo(9,2);
+      pen.quadraticCurveTo(4,9,-12,7);pen.fill();pen.restore();
     }
   } else if (scene==='atlas') {
-    // Thin evening mist follows the foothills. Amber windows stay close to the town.
-    for (let i=0;i<3;i++) {
-      const x=8+i*115+10*Math.sin(time*.18+i),y=167+i%2*9;
+    for (let i=0;i<5;i++) {
+      const x=(time*(i%2?7:12)+i*115+93)%555-135, y=i%2 ? 156+i*3 : 73+i*8;
       pen.beginPath();pen.moveTo(x,y);
-      pen.bezierCurveTo(x+26,y-7,x+48,y+3,x+73,y-4);
-      pen.lineWidth=1.6;pen.strokeStyle='#f2d6ba3d';pen.stroke();
+      pen.bezierCurveTo(x+16,y-3,x+19,y-11,x+35,y-9);
+      pen.bezierCurveTo(x+48,y-17,x+67,y-6,x+79,y-5);
+      pen.quadraticCurveTo(x+96,y-5,x+117,y);
+      pen.quadraticCurveTo(x+50,y+4,x,y);
+      pen.fillStyle=i%2?'#f7d6c02e':'#f5d5ba58';pen.fill();
     }
     for (const [x,y] of [[16,202],[46,205],[342,200],[379,197],[367,219]]) {
-      pen.globalAlpha=.40+.20*Math.sin(time*.38+x);
-      pen.fillStyle='#e6be89';pen.fillRect(x,y,2,3);
+      pen.globalAlpha=.58+.24*Math.sin(time*.64+x);
+      pen.fillStyle='#f4c38b';pen.fillRect(x,y,3,4);
     }
   } else {
-    for (let i=0;i<4;i++) {
-      const x=19+i*97+7*Math.sin(time*.25+i),y=205+(i*13)%32;
-      pen.beginPath();pen.moveTo(x,y);
-      pen.quadraticCurveTo(x+14,y-3,x+29,y-2);
-      pen.strokeStyle='#c0c3bc48';pen.lineWidth=.9;pen.stroke();
-    }
     for (let i=0;i<6;i++) {
+      const x=(time*(16+i*1.7)+i*89+60)%530-105, y=197+(i*13)%49;
+      pen.beginPath();pen.moveTo(x,y);
+      pen.bezierCurveTo(x+24,y-11,x+47,y+1,x+85,y-7);
+      pen.quadraticCurveTo(x+31,y-1,x,y+3);
+      pen.fillStyle=i%2?'#d9cdab45':'#adc6c24a';pen.fill();
+    }
+    for (let i=0;i<9;i++) {
       const x=(37+i*113)%397,y=18+(i*29)%134;
-      pen.globalAlpha=.18+.15*Math.sin(time*.48+i*1.7);
-      pen.fillStyle='#dbe6e1';pen.beginPath();pen.arc(x,y,1.9,0,2*Math.PI);pen.fill();
+      const shine=(1+Math.sin(time*1.1+i*1.7))/2;
+      pen.globalAlpha=.24+.55*shine;
+      pen.strokeStyle='#ebefe4';pen.lineWidth=.9;
+      pen.beginPath();pen.moveTo(x-2*shine,y);pen.lineTo(x+2*shine,y);
+      pen.moveTo(x,y-3*shine);pen.lineTo(x,y+3*shine);pen.stroke();
     }
   }
   pen.restore();
@@ -337,6 +375,10 @@ function pace() {
 // A short stream follows one lane before the next one moves a little left or right.
 let streamLeft=0, streamX=.5, streamStep=0, lastStone=0;
 let playedScene=false, missedInRow=0;
+let nextPairAt=stageSeconds, pairReservedUntil=0, lastGlow=-Infinity;
+function dropSpeed() {
+  return pace().speed*(mode==='calm' ? 1 : 1.30)/.92;
+}
 // Visual game capacity, independent of game points and real-world drop volume.
 const dropsPerBottle = 60;
 const floorY = 434;
@@ -616,9 +658,30 @@ function paintResultSprigs() {
   }
   ctx.restore();
 }
+function paintComboGlow(cx) {
+  const tier=streak>=20 ? 3 : streak>=10 ? 2 : 1;
+  const burst=reduceMotion ? 0 : Math.max(0,1-(elapsed-lastGlow)/.85);
+  ctx.save();
+  ctx.translate(cx,mouthY+neckHeight-shoulderSeat*bottleScale);
+  ctx.scale(bottleScale,bottleScale);
+  ctx.save();ctx.translate(0,350);ctx.scale(1.08,1);
+  const radius=222+tier*15+burst*38;
+  const halo=ctx.createRadialGradient(0,0,52,0,0,radius);
+  halo.addColorStop(0,'#fff4ad99');halo.addColorStop(.55,'#ffd151a6');
+  halo.addColorStop(.82,'#ffb93440');halo.addColorStop(1,'#ffb42c00');
+  ctx.fillStyle=halo;ctx.fillRect(-radius,-radius,radius*2,radius*2);ctx.restore();
+  ctx.strokeStyle='#ffdf83';ctx.lineWidth=4+tier+burst*4;ctx.stroke(body);
+  if (streak>=5) {
+    for(let i=0;i<(tier>=2 ? 2 : 1);i++) {
+      const tilt=(i?1:-1)*(.16+(reduceMotion?0:.08*Math.sin(elapsed*3)));
+      ctx.beginPath();ctx.ellipse(0,372+i*12,174+tier*11+burst*34,36+i*10+burst*7,tilt,0,Math.PI*2);
+      ctx.strokeStyle=i?'#ffcd5fc4':'#fff3addb';ctx.lineWidth=(i?3:5)+burst*2;ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
 function draw() {
   ctx.clearRect(0,0,width,height);
-  paintAtmosphere(ctx,width,height,reduceMotion ? 0 : elapsed);
   if (state==='done') paintResultSprigs();
   const resting=state==='home'||state==='done';
   const cx=(resting ? .5 : bottleX)*width;
@@ -636,6 +699,7 @@ function draw() {
       ctx.restore();
     }
   } else {
+    if (!resting && streak>=3) paintComboGlow(cx);
     paintGlass(cx,inBottle);paintNeck(cx);
     if (sealed>0) {
       ctx.save();ctx.font='14px system-ui';ctx.fillStyle='#fff4c4';
@@ -693,7 +757,7 @@ function draw() {
 }
 function resize() {
   width=layer.clientWidth;height=layer.clientHeight;
-  drawScenery();
+  drawScenery();el('field').style.setProperty('--track',width+'px');
   const dpr=Math.min(devicePixelRatio||1,2);
   canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -704,7 +768,7 @@ function resize() {
 new ResizeObserver(resize).observe(layer);
 logo.addEventListener('load',resize);
 motionPreference.addEventListener('change',event=>{
-  reduceMotion=event.matches;
+  reduceMotion=event.matches;syncAtmosphere();
   if (width && height) draw();
 });
 
@@ -740,10 +804,26 @@ function steeringEnabled(enabled) {
   layer.setAttribute('aria-disabled',String(!enabled));
 }
 
-function addItem(stone, y=.015, x=null) {
+function addItem(stone, y=.015, x=null, releaseAt=0) {
   // Reachable lanes stay aligned with the bottle across screen sizes.
   const margin=Math.min(.35,sideMargin+.02);
-  items.push({stone,y,x:x??margin+Math.random()*(1-2*margin),passed:false});
+  items.push({stone,y,x:x??margin+Math.random()*(1-2*margin),passed:false,releaseAt});
+}
+function spawnBossPair() {
+  const finalStage=stageIndex(elapsed)===2;
+  const gap=finalStage ? .38 : .50;
+  const margin=sideMargin+.025;
+  const lastX=items.length ? items[items.length-1].x : streamX;
+  const left=margin+(1-2*margin)*(.08+.17*Math.random());
+  const right=1-margin-(1-2*margin)*(.08+.17*Math.random());
+  const first=lastX<.5 ? left : right;
+  const second=lastX<.5 ? right : left;
+  // Both appear together. The far drop hangs in view for a beat before following.
+  addItem(false,.05,first);addItem(false,.05,second,elapsed+gap);
+  pairReservedUntil=elapsed+gap+.40;
+  nextSpawn=pairReservedUntil;
+  nextPairAt=elapsed+(finalStage ? 4.1 : 5.6);
+  streamX=waveCenter=second;waveStep=0;streamLeft=2;streamStep=0;
 }
 function spawnStreamDrop() {
   if (!streamLeft) {
@@ -755,7 +835,12 @@ function spawnStreamDrop() {
     }
     const margin=sideMargin+.025;
     streamLeft=mode==='calm' ? 3 : 3+stage;
-    streamX=clamp(streamX+(Math.random()-.5)*.54,margin,1-margin);
+    if (mode==='boss' && stage>0) {
+      const edge=margin+(.10+.21*Math.random())*(1-2*margin);
+      streamX=streamX<.5 ? 1-edge : edge;
+    } else {
+      streamX=clamp(streamX+(Math.random()-.5)*.54,margin,1-margin);
+    }
     streamStep=(Math.random()-.5)*.048;
   }
   addItem(false,.015,streamX);
@@ -795,7 +880,9 @@ function receive(item) {
     breakStreak();
     label='砂石';
   } else {
-    caught++;streak++;bestStreak=Math.max(streak,bestStreak);
+    caught++;streak++;
+    if (streak===3 || streak%5===0) lastGlow=elapsed;
+    bestStreak=Math.max(streak,bestStreak);
     const gain=streak*(rushing()?3:1);
     score+=gain;
     if (mode!=='calm'&&!rushing()) {
@@ -823,9 +910,10 @@ function receive(item) {
 function advance(delta) {
   const remaining=[];
   // y is progress to the lip. Taller screens get the same reaction time as shorter ones.
-  const speed=pace().speed/.92;
+  const speed=dropSpeed();
   for (const item of items) {
-    item.y+=delta*speed;
+    const fallingTime=item.releaseAt ? Math.min(delta,Math.max(0,elapsed-item.releaseAt)) : delta;
+    item.y+=fallingTime*speed;
     if (!item.passed && item.y>=1) {
       item.passed=true;
       if (Math.abs(item.x-bottleX)*width<=rimRadius) {receive(item);continue;}
@@ -909,10 +997,13 @@ function tick(now) {
   if (elapsed>=duration) {finish();return;}
   rhythm(elapsed-delta,elapsed);
   el('seconds').textContent=Math.ceil(duration-elapsed);
-  if (elapsed>=nextSpawn) {
-    if (rushing()) {
+  if (elapsed>=nextSpawn && elapsed>=pairReservedUntil) {
+    if (mode==='boss' && elapsed>=nextPairAt) {
+      spawnBossPair();
+    } else if (rushing()) {
       // A reachable ribbon of oil sweeps first right, then left.
-      streamX=clamp(waveCenter+.12*Math.sin(waveStep++*.48),sideMargin+.02,1-sideMargin-.02);
+      const sweep=mode==='boss' && stageIndex(elapsed)>0 ? .22 : .12;
+      streamX=clamp(waveCenter+sweep*Math.sin(waveStep++*.48),sideMargin+.02,1-sideMargin-.02);
       addItem(false,.015,streamX);
       nextSpawn=elapsed+pace().interval*.46;
     } else {
@@ -928,7 +1019,7 @@ function tick(now) {
 function pause() {
   if (state!=='running') return;
   el('field').classList.add('paused');
-  state='paused';pointer=null;cancelAnimationFrame(frame);silence();
+  state='paused';pointer=null;cancelAnimationFrame(frame);silence();syncAtmosphere();
   steeringEnabled(false);el('pause').textContent='繼續';
   el('sceneTitle').textContent='已暫停';el('sceneTitle').hidden=false;
 }
@@ -936,11 +1027,13 @@ el('pause').onclick=()=>{
   if (state==='running') {pause();return;}
   if (state!=='paused') return;
   el('field').classList.remove('paused');
-  unlockAudio();state='running';steeringEnabled(true);layer.focus({preventScroll:true});el('sceneTitle').hidden=true;
+  unlockAudio();state='running';syncAtmosphere();steeringEnabled(true);layer.focus({preventScroll:true});el('sceneTitle').hidden=true;
   el('pause').textContent='暫停';previous=null;frame=requestAnimationFrame(tick);
 };
-function leavePage() {pause();silence();}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)leavePage();});
+function leavePage() {pause();silence();stopAtmosphere();}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)leavePage();else syncAtmosphere();});
+window.addEventListener('pageshow',syncAtmosphere);
+syncAtmosphere();
 window.addEventListener('pagehide',leavePage);
 el('start').onclick=()=>{
   if (state==='running'||state==='paused') return;
@@ -955,6 +1048,7 @@ el('start').onclick=()=>{
   if (playedScene) scene=nextScene();
   playedScene=true;missedInRow=0;
   streamLeft=0;streamX=.5;streamStep=0;lastStone=0;
+  nextPairAt=stageSeconds;pairReservedUntil=0;lastGlow=-Infinity;syncAtmosphere();
   startLines();
   silence();fillShown=fullUntil=0;charge=rushEnd=rushes=0;unlockAudio();phaseDisplay();
   resize();
