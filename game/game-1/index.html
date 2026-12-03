@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light"><title>摩洛藝境｜每日寵愛時光 · Prototype</title>
+<style>
+:root{--ink:#164b43;--sub:#645e50;--paper:#f5f0e6;--gold:#b6975a;--dark:#113e36;--line:#ded3bc;--white:#fffcf5}*{box-sizing:border-box}body{margin:0;background:#e9e1d3;color:var(--ink);font-family:system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.5}button,input{font:inherit}button{cursor:pointer}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #b6975a;outline-offset:3px}button:disabled{cursor:default;opacity:.7}.shell{max-width:480px;margin:auto;min-height:100dvh;background:var(--paper);padding:22px 20px max(20px,env(safe-area-inset-bottom));box-shadow:0 0 56px #51452b14}.eyebrow{font-size:10px;font-weight:600;letter-spacing:.21em}.brand{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:15px;border-bottom:1px solid var(--line)}.brand-logo{width:84px;height:auto;display:block}.brand{background:var(--dark);padding:10px 14px;border-radius:6px}.brand .tag{color:#f5efd9}.tag{font-size:10px;border:1px solid #d6c6a5;color:#6d5730;padding:3px 7px;border-radius:20px;white-space:nowrap}h1,h2,p{margin:0}h1{font-family:Georgia,"Noto Serif TC",serif;font-size:32px;letter-spacing:.1em;font-weight:500;line-height:1.2;margin:7px 0 5px}h2{font-size:18px;font-weight:600}p{font-size:13px;color:var(--sub)}.intro{text-align:center;padding:19px 0 13px}.intro .eyebrow{color:#90713b}.lead{font-size:13px}.hero{border:1px solid #c7b483;border-radius:6px;background:#d7c49a;padding:6px;max-width:260px;aspect-ratio:1;margin:14px auto 16px;box-shadow:0 6px 18px #6451281a}.hero img{display:block;width:100%;height:100%;border-radius:2px;object-fit:cover}.mode-line{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.mode{background:transparent;color:var(--ink);border:1px solid var(--line);padding:10px 7px;border-radius:6px;font-size:13px}.mode[aria-pressed=true]{background:#e3e9df;border-color:#548171;font-weight:650}.primary,.secondary{width:100%;border-radius:6px;padding:12px 15px;font-weight:650;font-size:14px}.primary{background:var(--dark);color:#fff9e7;border:1px solid var(--dark)}.secondary{background:transparent;color:var(--ink);border:1px solid #bda77a}.subtle{background:none;border:none;color:var(--sub);text-decoration:underline;text-underline-offset:3px;font-size:12px;padding:10px}.stack{display:grid;gap:8px}.note{font-size:11px;color:var(--sub);text-align:center;line-height:1.55}.fine{padding:12px 0;border-top:1px solid var(--line);margin-top:18px}.game-top{display:flex;align-items:center;justify-content:space-between;margin:18px 0 12px}.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;flex:1}.metric{border-left:1px solid var(--line);padding-left:10px}.metric:first-child{border:0;padding-left:0}.metric small{display:block;color:#797061;font-size:11px}.metric strong{font-variant-numeric:tabular-nums;font-size:24px;line-height:1.2;font-weight:600}.target{display:flex;gap:12px;align-items:center;margin:9px 0 14px;padding:10px;background:#ede5d6;border:1px solid #e2d6bd;border-radius:6px}.target img{width:75px;height:75px;object-fit:cover;border-radius:3px;border:1px solid #bba67c}.target p{font-size:12px}.board{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:5px;border-radius:6px;background:#ad9362;border:1px solid #a98b50;touch-action:none;user-select:none;max-width:380px;margin:0 auto;aspect-ratio:1;box-shadow:0 8px 20px #4e43231c}.tile{background-image:var(--art);border:1px solid #c8b782;border-radius:3px;position:relative;width:100%;height:100%;aspect-ratio:1;background-size:300% 300%;background-repeat:no-repeat;padding:0;touch-action:none;transition:box-shadow .12s,transform .12s}.tile.selected{box-shadow:inset 0 0 0 4px #fff2ba;transform:scale(.96);z-index:1}.tile.dragging{opacity:.65;transform:scale(.95)}.tile:focus-visible{outline:3px solid #f8e5a4;outline-offset:-4px}.tile:active{filter:brightness(1.06)}.board.complete{gap:0;padding:5px}.board.complete .tile{background-image:var(--art);border:0;border-radius:0;cursor:default;opacity:1}.status{min-height:24px;text-align:center;font-size:12px;color:var(--sub);padding:10px 0}.result{border:1px solid #c7b483;background:#fff9eb;border-radius:6px;padding:14px;margin-top:13px;text-align:center}.result .amount{font-size:32px;color:var(--ink);font-weight:600;margin:4px 0}.result .note{margin:5px 0 12px}.tools{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:4px}.tools button{flex:1}.upload{border-top:1px solid var(--line);margin-top:18px;padding-top:10px;font-size:12px}.upload summary{cursor:pointer;color:#5e665a}.upload input{display:block;max-width:100%;margin:10px 0;color:var(--sub);font-size:12px}.upload p{font-size:11px}.hide,[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media(max-width:350px){.shell{padding:16px 12px}.hero{max-width:200px}h1{font-size:27px}.metric strong{font-size:20px}.target img{width:58px;height:58px}}
+
+.mode,.subtle,.upload summary{min-height:44px;touch-action:manipulation}
+.upload summary{align-content:center}
+@media(max-height:720px){.hero{max-width:min(200px,29dvh)}.intro{padding-top:12px}.target img{width:52px;height:52px}.game-top{margin-top:10px}}
+
+.album{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:12px}
+.album-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.album-heading strong{font-variant-numeric:tabular-nums;font-size:14px}
+#stamp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px}
+.stamp{padding:0;background:none;border:none;color:var(--ink);font-size:11px;line-height:1.5}
+.stamp span{background-image:url("assets/brand/gallery/stamps.webp");background-size:400% 200%;display:block;aspect-ratio:1;margin-bottom:4px;border-radius:5px;box-shadow:0 1px 4px #61573633}
+.stamp[data-earned=true]{font-weight:700}
+#stamp-total{text-align:center;font-size:15px;font-weight:650;color:var(--ink)}
+#other-modes{margin-top:16px}
+#other-modes summary{padding:10px 0;cursor:pointer}
+</style>
+</head>
+<body><main class="shell">
+<header class="brand"><img class="brand-logo" src="assets/brand/prophecy-gold.png" width="811" height="538" alt="鉑翡斯 Prophecy Morocco"><span class="tag">內部測試 · P1</span></header>
+<section id="home"><div class="intro"><div class="eyebrow">MY DAILY MOMENT</div><h1>摩洛藝境</h1><p class="lead">任選一款杯墊，拼回原圖，收集八枚圖騰章。</p></div>
+<section aria-labelledby="album-title" class="album">
+ <div class="album-heading"><h2 id="album-title">我的圖騰集章冊</h2><strong id="stamp-count"></strong></div>
+ <div id="stamp-grid" aria-label="選擇圖騰關卡"></div>
+ <p id="stamp-total" aria-live="polite"></p>
+ <button id="collect" class="primary"></button>
+ <p class="note">首枚 100 點，之後每枚 100 點再加贈 100 點。同款只計一次。進度儲存在本瀏覽器。</p>
+</section>
+<details id="other-modes"><summary>每日挑戰與自由練習</summary>
+<div class="hero"><img id="hero" width="1080" height="1080" alt="本次拼圖目標圖案"></div><div class="mode-line" role="group" aria-label="遊戲模式"><button id="daily" class="mode" aria-pressed="true">每日挑戰</button><button id="practice" class="mode" aria-pressed="false">靜享練習</button></div><p id="mode-note" class="note" style="margin:12px 0">每日固定題目，完成後顯示模擬點數。</p><div class="stack"><button class="primary" id="start">開始拼圖</button><p id="asset-status" class="note"></p></div></details></section>
+<section id="game" hidden><div class="game-top"><div class="metrics"><div class="metric"><small>模式</small><strong id="mode-label" style="font-size:16px">挑戰</strong></div><div class="metric"><small>步數</small><strong id="moves">0</strong></div><div class="metric"><small>用時</small><strong id="time">00:00</strong></div></div><button class="subtle" id="exit">返回</button></div><div class="target"><img id="target" alt="完整拼圖參考"><div><h2 style="font-size:15px">本局圖騰</h2><p>拖曳任意兩格交換，或依序點選兩格。沒有時間限制。</p><p id="date" style="margin-top:3px;font-size:10px"></p></div></div><div id="board" class="board" role="group" aria-label="九格交換拼圖"></div><div id="status" class="status" aria-live="polite">選擇一塊圖塊</div><div class="tools"><button class="secondary" id="restart">重新排列</button><button class="secondary" id="hint">放大參考</button></div><section id="result" class="result" hidden aria-live="polite"><div class="eyebrow">PATTERN COMPLETE</div><h2>作品完成</h2><div id="finish-stats" style="font-size:13px;color:#645e50;margin-top:5px"></div><div class="amount" id="award"></div><p id="award-detail" class="note"></p><div class="stack"><button class="primary" id="next-stamp" hidden>挑戰下一款</button><button id="share" class="primary">複製挑戰成績</button><button id="again" class="secondary">再玩一次（練習）</button></div></section></section>
+<details id="asset-tools" class="upload"><summary>測試素材：載入自有杯墊正面圖</summary><input id="upload" type="file" accept="image/png,image/jpeg,image/webp" aria-label="載入品牌杯墊圖片"><p>只在本機瀏覽器讀取；不會上傳。正方形中央裁切。自備圖只作練習。</p><button id="reset-art" class="subtle">恢復品牌杯墊</button></details>
+<footer class="fine note">原型不需登入、不接 LINE／SHOPLINE、不發放任何正式點數。<br>100 點＝NT$1；點數及每日資格僅作本機模擬。</footer>
+</main>
+<dialog id="preview" style="border:1px solid #b6975a;border-radius:8px;background:#f5f0e6;padding:12px;max-width:min(92vw,400px);width:100%"><img id="large" alt="完整圖騰放大參考" style="width:100%;display:block"><button id="close-preview" class="secondary" style="margin-top:10px">關閉</button></dialog>
+<script id="game-core">
+'use strict';
+const Core=(()=>{
+ const SIZE=3,N=SIZE*SIZE;
+ function taipeiDay(date=new Date()){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);const m=Object.fromEntries(p.map(x=>[x.type,x.value]));return `${m.year}-${m.month}-${m.day}`;}
+ function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),16777619)}return h>>>0;}
+ function rng(seed){let n=seed>>>0||1;return()=>{n^=n<<13;n^=n>>>17;n^=n<<5;return (n>>>0)/4294967296};}
+ function solved(a,groups){return a.length===N&&a.every((v,i)=>groups[v]===groups[i]);}
+ function shuffle(seed,groups){const r=rng(seed);let a;for(let tries=0;tries<100;tries++){a=Array.from({length:N},(_,i)=>i);for(let i=N-1;i>0;i--){let j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(!solved(a,groups))return a;}a=Array.from({length:N},(_,i)=>i);const k=groups.findIndex(g=>g!==groups[0]);if(k>0){[a[0],a[k]]=[a[k],a[0]];return a;}throw Error('此圖案全部分格相同，請選擇其他圖片。');}
+ function exchange(a,i,j){if(i===j||i<0||j<0||i>=N||j>=N)return a;const b=a.slice();[b[i],b[j]]=[b[j],b[i]];return b;}
+ function reward(moves){return moves<=4?500:moves<=6?300:moves<=9?200:100;}
+ return {N,taipeiDay,hash,rng,solved,shuffle,exchange,reward};
+})();
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const COASTER_COUNT=8;
+const FIRST_COASTER_DAY=Date.UTC(2026,11,3);
+// The day string is already in Taipei. Use UTC arithmetic on its calendar date.
+function coasterForDay(day){
+ const dayIndex=(Date.parse(day)-FIRST_COASTER_DAY)/86400000;
+ const index=((dayIndex%COASTER_COUNT)+COASTER_COUNT)%COASTER_COUNT;
+ return coasterAt(index);
+}
+function coasterAt(index){
+ const number=String(index+1).padStart(2,'0');
+ return {
+  id:'coaster-'+number,
+  src:'assets/brand/coasters/'+number+'.webp',
+  label:'品牌杯墊 '+number,
+  groups:Array.from({length:Core.N},(_,i)=>i)
+ };
+}
+let sessionStamp=null;
+function stampKey(index){return 'pm-proto:stamps:v1:'+index}
+function earned(index){return get(stampKey(index))==='1'}
+function stampSummary(){
+ let count=0;
+ let next=null;
+ for(let index=0;index<COASTER_COUNT;index++){
+  if(earned(index))count++;
+  else if(next===null)next=index;
+ }
+ const points=count*100+Math.max(0,count-1)*100;
+ return {count,points,next};
+}
+function renderAlbum(){
+ const {count,points,next}=stampSummary();
+ $('stamp-count').textContent=count+' / '+COASTER_COUNT;
+ $('stamp-total').textContent='累積 '+points.toLocaleString()+' 模擬點 · NT$'+(points/100)+' 面額示意';
+ $('collect').textContent=next===null?'八款集滿 · 再玩一局':count?'繼續集章':'開始集章';
+ const grid=$('stamp-grid');
+ if(!grid.childElementCount){
+  for(let index=0;index<COASTER_COUNT;index++){
+   const card=document.createElement('button');
+   card.type='button';
+   card.className='stamp';
+   card.onclick=()=>start('stamps',false,Core.taipeiDay(),index);
+   const art=document.createElement('span');
+   art.style.backgroundPosition=(index%4*100/3)+'% '+Math.floor(index/4)*100+'%';
+   card.append(art,document.createTextNode(''));
+   grid.append(card);
+  }
+ }
+ Array.from(grid.children).forEach((card,index)=>{
+  const collected=earned(index);
+  const label=String(index+1).padStart(2,'0')+' '+(collected?'已集章':'待挑戰');
+  card.dataset.earned=String(collected);
+  card.lastChild.textContent=label;
+  card.setAttribute('aria-label','圖騰 '+label);
+ });
+}
+function nextStamp(){
+ const {next}=stampSummary();
+ if(next===null && !$('game').hidden){showHome();return}
+ start('stamps',false,Core.taipeiDay(),next??0);
+}
+$('collect').onclick=nextStamp;
+$('next-stamp').onclick=nextStamp;
+window.addEventListener('storage',()=>{if(!$('home').hidden)renderAlbum()});
+let customArt=null,mode='daily',tiles=[],selected=-1,moves=0,startAt=0,elapsed=0,active=false,finished=false,timer=null,sessionDay='',sessionMode='',sessionGroups=[],drag=null,handledPointerTile=null;
+const mem={};function get(k){try{return localStorage.getItem(k)||mem[k]||null}catch{return mem[k]||null}}function set(k,v){mem[k]=v;try{localStorage.setItem(k,v)}catch{}}function dailyKey(d){return 'pm-proto:daily:'+d}function formatTime(sec){return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`};function drawClock(){elapsed=Math.floor((performance.now()-startAt)/1000);$('time').textContent=formatTime(elapsed)}
+function modeSelect(m){mode=m;$('daily').setAttribute('aria-pressed',String(m==='daily'));$('practice').setAttribute('aria-pressed',String(m==='practice'));$('mode-note').textContent=m==='practice'?'不限時、不發模擬點數，可反覆練習。':customArt?'自備圖片只作練習，不模擬每日領取。':get(dailyKey(Core.taipeiDay()))?'今日已模擬領取，可繼續練習。':'每日固定題目，完成後顯示模擬點數。'}
+function showHome(){clearInterval(timer);active=false;finished=false;drag=null;$('game').hidden=true;$('home').hidden=false;$('asset-tools').hidden=false;const artwork=customArt||coasterForDay(Core.taipeiDay());
+ $('hero').src=artwork.src;
+ $('hero').alt=artwork.label;
+ $('asset-status').textContent=artwork.label;
+ modeSelect(mode);renderAlbum();}
+function start(m=mode,random=false,day=Core.taipeiDay(),stamp=null){
+ clearInterval(timer);
+ sessionDay=day;
+ sessionStamp=stamp;
+ const artwork=stamp===null?(customArt||coasterForDay(day)):coasterAt(stamp);
+ sessionMode=m==='stamps'?'stamps':m==='daily'&&!customArt&&!get(dailyKey(day))?'daily':'practice';
+ sessionGroups=artwork.groups;
+ let seed=Core.hash(day+'|'+artwork.id+'|v1');
+ if(sessionMode==='practice'&&random)seed=Core.hash(String(performance.now())+String(Math.random()));
+ tiles=Core.shuffle(seed,sessionGroups);selected=-1;moves=0;elapsed=0;startAt=performance.now();active=true;finished=false;drag=null;handledPointerTile=null;$('home').hidden=true;$('asset-tools').hidden=true;$('game').hidden=false;$('result').hidden=true;$('mode-label').textContent=sessionMode==='stamps'?'集章':sessionMode==='daily'?'每日':'練習';$('date').textContent=day+' · '+artwork.label;$('target').src=artwork.src;$('large').src=artwork.src;$('moves').textContent='0';$('time').textContent='00:00';$('board').classList.remove('complete');$('board').style.setProperty('--art',`url("${artwork.src}")`);$('share').textContent='複製挑戰成績';$('restart').disabled=false;$('status').textContent='選擇一塊圖塊';render();timer=setInterval(drawClock,1000);
+}
+const board=$('board');
+function render(){
+ if(!board.childElementCount){
+  for(let i=0;i<Core.N;i++){
+   const tile=document.createElement('button');
+   tile.type='button';
+   tile.className='tile';
+   tile.dataset.i=i;
+   tile.setAttribute('aria-label',`第 ${i+1} 格`);
+   board.append(tile);
+  }
+ }
+ tiles.forEach((value,index)=>{
+  const tile=board.children[index];
+  if(tile.dataset.tile!==String(value)){
+   tile.dataset.tile=value;
+   tile.style.backgroundPosition=`${value%3*50}% ${Math.floor(value/3)*50}%`;
+  }
+  const pressed=selected===index;
+  if(tile.getAttribute('aria-pressed')!==String(pressed)){
+   tile.classList.toggle('selected',pressed);
+   tile.setAttribute('aria-pressed',String(pressed));
+  }
+  if(tile.disabled!==finished)tile.disabled=finished;
+ });
+}
+board.addEventListener('click',event=>{
+ const tile=event.target.closest('.tile');
+ if(!tile)return;
+ if(event.detail>0 && handledPointerTile===tile){
+  handledPointerTile=null;
+  return;
+ }
+ choose(Number(tile.dataset.i));
+});
+board.addEventListener('pointerdown',event=>{
+ const tile=event.target.closest('.tile');
+ if(!tile || !active || !event.isPrimary || event.button!==0 || drag)return;
+ handledPointerTile=null;
+ drag={tile,id:event.pointerId,x:event.clientX,y:event.clientY,moved:false};
+ tile.setPointerCapture(event.pointerId);
+});
+board.addEventListener('pointermove',event=>{
+ if(!drag || drag.id!==event.pointerId || drag.moved)return;
+ if(Math.hypot(event.clientX-drag.x,event.clientY-drag.y)>9){
+  drag.moved=true;
+  drag.tile.classList.add('dragging');
+ }
+});
+function endPointer(event){
+ if(!drag || drag.id!==event.pointerId)return;
+ const {tile,moved}=drag;
+ drag=null;
+ tile.classList.remove('dragging');
+ if(event.type!=='pointerup')return;
+ const target=document.elementFromPoint(event.clientX,event.clientY)?.closest('.tile');
+ if(!moved){
+  if(event.pointerType==='touch'){
+   handledPointerTile=tile;
+   if(target===tile)choose(Number(tile.dataset.i));
+  }
+  return;
+ }
+ handledPointerTile=tile;
+ if(target && target!==tile)swap(Number(tile.dataset.i),Number(target.dataset.i));
+}
+board.addEventListener('pointercancel',endPointer);
+board.addEventListener('lostpointercapture',endPointer);
+board.addEventListener('pointerup',endPointer);
+function choose(i){if(!active)return;if(selected===i){selected=-1;render();$('status').textContent='選擇一塊圖塊';return}if(selected<0){selected=i;render();$('status').textContent='選擇另一塊，交換位置';$('board').children[i]?.focus({preventScroll:true});return}swap(selected,i)}
+function swap(i,j){if(!active||i===j)return;tiles=Core.exchange(tiles,i,j);moves++;selected=-1;$('moves').textContent=moves;$('status').textContent='選擇下一塊圖塊';if(Core.solved(tiles,sessionGroups))complete();else {render();$('board').children[j]?.focus({preventScroll:true})}}
+function complete(){drawClock();clearInterval(timer);active=false;finished=true;$('board').classList.add('complete');$('restart').disabled=true;render();$('status').textContent='圖騰已還原';$('finish-stats').textContent=`${moves} 步 · ${formatTime(elapsed)}`;$('next-stamp').hidden=sessionMode!=='stamps';
+ if(sessionMode==='stamps'){
+  const previous=stampSummary();
+  const isNew=!earned(sessionStamp);
+  if(isNew)set(stampKey(sessionStamp),'1');
+  const {count,points,next}=stampSummary();
+  const gain=points-previous.points;
+  $('award').textContent=isNew?'集章成功 · +'+gain+' 模擬點':'已集過這枚章';
+  const detail=isNew?(count===1?'首枚 100 點。':'新章 100 點＋集章加贈 100 點。'):'本次加點 0。';
+  $('award-detail').textContent=detail+'已集 '+count+'/8 枚，累積 '+points+' 模擬點（NT$'+points/100+' 面額示意）。';
+  $('next-stamp').textContent=next===null?'八款集滿 · 查看集章冊':'挑戰下一款';
+  $('result').hidden=false;
+  $('result').scrollIntoView({block:'nearest'});
+  return;
+ }
+ let points=0;if(sessionMode==='daily'&&Core.taipeiDay()===sessionDay&&!get(dailyKey(sessionDay))){points=Core.reward(moves);set(dailyKey(sessionDay),JSON.stringify({points,moves,elapsed}))}$('award').textContent=points?`${points} 點（模擬）`:'練習完成';$('award-detail').textContent=points?`折抵面額示意 NT$${(points/100).toFixed(0)}。沒有實際發點。`:'本局不發點；不影響正式會員帳戶。';$('result').hidden=false;}
+async function loadArt(file){if(!file||!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>12*1024*1024)throw Error('請選擇 12MB 以內的 PNG／JPEG／WebP 圖片。');const image=await createImageBitmap(file);try{const c=document.createElement('canvas');c.width=c.height=360;const ctx=c.getContext('2d',{willReadFrequently:true});const s=Math.min(image.width,image.height);ctx.fillStyle='#f5f0e6';ctx.fillRect(0,0,360,360);ctx.drawImage(image,(image.width-s)/2,(image.height-s)/2,s,s,0,0,360,360);const imgs=[],g=[];for(let i=0;i<9;i++){const data=ctx.getImageData(i%3*120,Math.floor(i/3)*120,120,120).data;let eq=imgs.findIndex(prev=>prev.every((v,j)=>v===data[j]));if(eq<0){eq=imgs.length;imgs.push(data)}g.push(eq)}if(imgs.length===1)throw Error('此圖案九格相同，無法形成可玩拼圖。');const src=c.toDataURL('image/png');
+ customArt={src,id:'local-'+Core.hash(src).toString(16),label:'已載入自備圖',groups:g};mode='practice';$('other-modes').open=true;showHome();}finally{image.close()}}
+$('daily').onclick=()=>modeSelect('daily');$('practice').onclick=()=>modeSelect('practice');$('start').onclick=()=>start(mode,mode==='practice');$('exit').onclick=showHome;$('restart').onclick=()=>start(sessionMode,sessionMode==='practice',sessionDay,sessionStamp);$('again').onclick=()=>{mode='practice';start('practice',true,sessionDay,sessionStamp)};$('hint').onclick=()=>$('preview').showModal();$('close-preview').onclick=()=>$('preview').close();$('upload').onchange=async e=>{try{await loadArt(e.target.files[0])}catch(err){$('asset-status').textContent=err.message}finally{e.target.value=''}};$('reset-art').onclick=()=>{customArt=null;showHome()};$('share').onclick=async()=>{const msg=`我完成了鉑翡斯摩洛藝境原型：${moves} 步、${formatTime(elapsed)}！這是內部測試成績。`;try{await navigator.clipboard.writeText(msg);$('share').textContent='已複製測試成績'}catch{window.prompt('複製以下測試成績',msg)}};showHome();
+</script></body></html>
