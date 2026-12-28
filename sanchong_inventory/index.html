@@ -46,9 +46,20 @@
         }).filter(x=>x?.id && x?.name);
       }
       async function fetchCsv(url){
-        const r=await fetch(url,{cache:"no-store"});
-        if(!r.ok) throw new Error(url);
-        return r.text();
+        const file=url.split("/").pop();
+        for(const source of ["../data/"+file, url]){
+          const controller=new AbortController();
+          const timer=setTimeout(()=>controller.abort(),8000);
+          try{
+            const r=await fetch(source,{cache:"no-store",signal:controller.signal});
+            if(!r.ok) continue;
+            const csv=await r.text();
+            if(csv.trim() && !csv.trimStart().startsWith("<")) return csv;
+          }catch(e){
+            // Try the alternate source after a network error or timeout.
+          }finally{ clearTimeout(timer); }
+        }
+        throw new Error(file);
       }
 
       /* -------------------------- Toast (tiny) -------------------------- */
@@ -140,23 +151,37 @@
         const [sysOpen,setSysOpen]=useState(false);
         const [pinOK,setPinOK]=useState(false);
 
+        const [loadState,setLoadState]=useState("loading");
+        async function reloadData(){
+          setLoadState("loading");
+          try{
+            await loadFromGitHub();
+            setLoadState("ready");
+          }catch(e){
+            setLoadState("failed");
+          }
+        }
+
         // load CSV
         async function loadFromGitHub(){
           const [p,n] = await Promise.all([
             fetchCsv(URLS.products),
             fetchCsv(URLS.nonsales)
           ]);
-          setPRODUCTS(parseProducts(p));
-          setNONSALES(parsePairs(n));
+          const products=parseProducts(p);
+          const categories=parsePairs(n);
+          if(!products.length || !categories.length) throw new Error("Missing menu options");
+          setPRODUCTS(products);
+          setNONSALES(categories);
 
           // reset selections & rows
           setPendingSingles({});
           setRows([]);
 
           setNonSalesCat(""); setPo(""); setMemo("");
-          setMsg("已自動載入 GitHub CSV 並重置。");
+          setMsg("已載入資料並重置。");
         }
-        useEffect(()=>{ if(authOK){ loadFromGitHub().catch(()=>setMsg("載入失敗，請檢查 RAW URL")); } },[authOK]);
+        useEffect(()=>{ if(authOK){ reloadData(); } },[authOK]);
 
         /* ---------- dropdown options for 單品 ---------- */
         const catA = useMemo(()=> [...new Set(PRODUCTS.map(x=>x.A))], [PRODUCTS]);
@@ -219,8 +244,16 @@
             <div className="mb-4 flex items-center justify-between">
               <h1 className="text-xl font-semibold">三重倉庫存更新系統</h1>
               <button className="h-9 px-3 border border-gray-300 rounded text-xs"
-                      onClick={loadFromGitHub}>Reset All Data</button>
+                      disabled={loadState==="loading"} onClick={reloadData}>Reset All Data</button>
             </div>
+
+            {loadState==="loading" && <p role="status">正在載入表單與商品資料…</p>}
+            {loadState==="failed" && (
+              <div role="alert" className="mb-4 p-3 bg-red-50 text-red-800">
+                資料載入失敗，請檢查連線。重新載入會清空本次表單。
+                <button className="ml-2 underline" onClick={reloadData}>重新載入</button>
+              </div>
+            )}
 
             {/* 申請單資訊（可收合） */}
             <section className="rounded border border-gray-200 bg-white shadow-sm mb-5">
@@ -413,7 +446,7 @@
                     <SystemPanel
                       setPRODUCTS={setPRODUCTS}
                       setNONSALES={setNONSALES}
-                      reload={loadFromGitHub}
+                      reload={reloadData}
                     />
                   )}
                 </div>
